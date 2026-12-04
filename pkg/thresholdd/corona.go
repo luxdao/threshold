@@ -9,11 +9,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/corona/keyera"
-	coronaThreshold "github.com/luxfi/corona/threshold"
+	"lux.network/corona/keyera"
+	coronaThreshold "lux.network/corona/threshold"
 )
 
-// coronaScheme wires luxfi/corona/threshold (Ring-LWE post-quantum
+// coronaScheme wires lux.network/corona/threshold (Ring-LWE post-quantum
 // threshold signatures) into the dispatcher's scheme surface.
 //
 // Wire-format contract (closed 2026-05-31): the corona kernel now
@@ -25,7 +25,7 @@ import (
 // Trust model on keygen:
 //
 //   - DEALERLESS. The dispatcher runs the same no-trusted-dealer
-//     Pedersen DKG (luxfi/corona/keyera.Bootstrap → dkg2 over R_q +
+//     Pedersen DKG (lux.network/corona/keyera.Bootstrap → dkg2 over R_q +
 //     noise flooding) that consensus drives at chain genesis. No single
 //     party ever holds the master secret s at any point in the ceremony
 //     (PUBLIC-BFT-SAFE). There is NO trusted-dealer path in this
@@ -153,7 +153,7 @@ func (s *coronaScheme) Keygen(p keygenParams) (keygenResult, error) {
 	// round-trip test signs with all n for exactly this reason; a t-subset
 	// would sum an incomplete Lagrange basis and fail Verify. TRUE t-of-n
 	// online signing needs a per-active-set Lagrange recompute that this
-	// kernel does not expose (tracked in luxfi/coronad).
+	// kernel does not expose (tracked in lux.network/coronad).
 	signers := make([]int, p.Participants)
 	for i := range signers {
 		signers[i] = i
@@ -172,7 +172,7 @@ func (s *coronaScheme) Keygen(p keygenParams) (keygenResult, error) {
 
 	// Shares array: per-party metadata indices. NOT secret shares.
 	// Callers who need to drive the round-based protocol externally use
-	// the luxfi/corona/threshold kernel directly (it owns the in-process
+	// the lux.network/corona/threshold kernel directly (it owns the in-process
 	// share representation).
 	shareIDs := make([]string, len(shares))
 	for i := range shares {

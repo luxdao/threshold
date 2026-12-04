@@ -11,8 +11,8 @@ import (
 
 	"github.com/cloudflare/circl/ecc/bls12381"
 	"github.com/cloudflare/circl/ecc/bls12381/ff"
-	"github.com/luxfi/crypto/bls"
-	"github.com/luxfi/crypto/threshold"
+	"lux.network/crypto/bls"
+	"lux.network/crypto/threshold"
 )
 
 // dkg_pedersen.go — a genuine dealerless distributed key generation for

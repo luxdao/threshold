@@ -1,4 +1,4 @@
-# Cryptographer sign-off — luxfi/threshold/protocols/bls (Lux profile)
+# Cryptographer sign-off — lux.network/threshold/protocols/bls (Lux profile)
 
 > Independent review of the Lux threshold BLS profile package at
 > `~/work/lux/threshold/protocols/bls/` at the commit immediately
@@ -70,7 +70,7 @@ the model is weaker.
 
 **Closure**: `SUBMISSION-STATUS.md §3.3` open item. Implement
 Pedersen-VSS over BLS12-381 (or import from
-`luxfi/crypto/threshold/dkg`). Estimated 2-3 weeks.
+`lux.network/crypto/threshold/dkg`). Estimated 2-3 weeks.
 
 ### Severity: low — admit budget 1/1 in `BLS_Threshold_N4.ec`
 

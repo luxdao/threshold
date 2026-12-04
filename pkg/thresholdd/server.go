@@ -27,7 +27,7 @@ import (
 	"log/slog"
 	"sync"
 
-	zap "github.com/luxfi/zap"
+	zap "lux.network/zap"
 )
 
 // ZapServer is the threshold dispatcher's ZAP transport.

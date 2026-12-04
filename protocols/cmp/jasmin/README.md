@@ -39,7 +39,7 @@ jasmin/
 ## Single-party ECDSA — circl integration
 
 The Lux profile uses `cloudflare/circl` secp256k1 (re-exported via
-`luxfi/crypto/secp256k1`) which is documented constant-time by
+`lux.network/crypto/secp256k1`) which is documented constant-time by
 upstream. Until libjade ships a Jasmin port of secp256k1 ECDSA,
 the Lux profile inherits CT from circl.
 

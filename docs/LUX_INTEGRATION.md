@@ -85,8 +85,8 @@ type Config struct {
 
 ```go
 import (
-    "github.com/luxfi/log"
-    "github.com/luxfi/threshold/pkg/protocol"
+    "lux.network/log"
+    "lux.network/threshold/pkg/protocol"
     "github.com/prometheus/client_golang/prometheus"
 )
 

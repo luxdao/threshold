@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
+	log "lux.network/log"
+	"lux.network/metric"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )

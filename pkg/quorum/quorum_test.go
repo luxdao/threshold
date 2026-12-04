@@ -3,7 +3,7 @@ package quorum_test
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/quorum"
+	"lux.network/threshold/pkg/quorum"
 )
 
 // The whole point of this package is that "3-of-5" means three signers, and

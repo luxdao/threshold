@@ -4,10 +4,10 @@ import (
 	"crypto/rand"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/arith"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/pedersen"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/arith"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/pedersen"
 )
 
 type Public struct {

@@ -4,10 +4,10 @@
 >
 > | Lane | What's here | Status |
 > |---|---|---|
-> | **Per-validator ML-DSA** | N independent FIPS 204 signatures, aggregated at the consensus layer as `MLDSACertSet` | **Production.** Lives at [`luxfi/crypto/mldsa`](https://github.com/luxfi/crypto/tree/main/mldsa) (CIRCL-backed) + [`luxfi/warp` `MLDSACertSet`](https://github.com/luxfi/warp). This is the PQ identity-proof lane used by Warp 2.0 + bridge admin/pause schemes today. |
+> | **Per-validator ML-DSA** | N independent FIPS 204 signatures, aggregated at the consensus layer as `MLDSACertSet` | **Production.** Lives at [`lux.network/crypto/mldsa`](https://github.com/luxdao/crypto/tree/main/mldsa) (CIRCL-backed) + [`lux.network/warp` `MLDSACertSet`](https://github.com/luxdao/warp). This is the PQ identity-proof lane used by Warp 2.0 + bridge admin/pause schemes today. |
 > | **Threshold ML-DSA** (this package) | RSS partitions, parameter tables, structural cert-set fuzz seed | **Research preview.** `keygen.go` / `sign.go` / `combine.go` / `a_posteriori.go` do **not** ship yet. `hrej.go::HRej` returns `"not yet wired to CIRCL ring"`. Do NOT depend on this package for live signing — there is no working signer to depend on. |
 >
-> The pattern mirrors `luxfi/magnetar` (FIPS 205 SLH-DSA): per-validator
+> The pattern mirrors `lux.network/magnetar` (FIPS 205 SLH-DSA): per-validator
 > standalone primitive is production; true threshold without trusted
 > dealer is research-grade and not yet deployed. The vocabulary
 > distinction matters — see `magnetar/README.md` § "Why per-validator
@@ -74,9 +74,9 @@ This list is mirrored in the parent `threshold/CLAUDE.md`.
 
 **1-day fixes** (mostly docs / wiring):
 1. Land `papers/threshold-mldsa.tex` or remove the citation from `hrej.go`.
-2. NIST CAVP `.rsp` KAT vector ingestion in `luxfi/crypto/mldsa` (generator C exists at `c/ref/nistkat/PQCgenKAT_sign.c`; the Go side never consumes published vectors).
-3. `FIPS-TRACEABILITY.md` in `luxfi/crypto/mldsa` mapping parameter sets → FIPS 204 sections.
-4. Profile-level scheme pin in `luxfi/bridge/cmd/bridge/` so the daemon refuses an inbound non-PQ signing request when the operator profile names `ml-dsa-65`.
+2. NIST CAVP `.rsp` KAT vector ingestion in `lux.network/crypto/mldsa` (generator C exists at `c/ref/nistkat/PQCgenKAT_sign.c`; the Go side never consumes published vectors).
+3. `FIPS-TRACEABILITY.md` in `lux.network/crypto/mldsa` mapping parameter sets → FIPS 204 sections.
+4. Profile-level scheme pin in `lux.network/bridge/cmd/bridge/` so the daemon refuses an inbound non-PQ signing request when the operator profile names `ml-dsa-65`.
 
 **Multi-week** (real research / engineering):
 1. Implement `keygen.go` / `sign.go` / `combine.go` / `a_posteriori.go`. Paper claims 3-round protocol; none of the round transitions are coded.

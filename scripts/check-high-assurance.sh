@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# luxfi/threshold high-assurance gate — orchestrator (per-push, REAL checks).
+# lux.network/threshold high-assurance gate — orchestrator (per-push, REAL checks).
 #
 # Mirrors `~/work/lux/pulsar/scripts/check-high-assurance.sh` adapted
 # for the multi-protocol layout: each of {frost, cmp, bls} has its
@@ -43,7 +43,7 @@ for candidate in \
     fi
 done
 
-echo "==> luxfi/threshold high-assurance track"
+echo "==> lux.network/threshold high-assurance track"
 echo "    repo root: $REPO_ROOT"
 if [[ -n "$LEAN_ROOT" ]]; then
     echo "    lean repo: $LEAN_ROOT"
@@ -194,8 +194,8 @@ for proto in "${PROTOCOLS[@]}"; do
 done
 
 if [[ $OVERALL -eq 0 ]]; then
-    echo "==> done — luxfi/threshold high-assurance gate green"
+    echo "==> done — lux.network/threshold high-assurance gate green"
 else
-    echo "==> done — luxfi/threshold high-assurance gate FAILED (rc=$OVERALL)"
+    echo "==> done — lux.network/threshold high-assurance gate FAILED (rc=$OVERALL)"
 fi
 exit $OVERALL

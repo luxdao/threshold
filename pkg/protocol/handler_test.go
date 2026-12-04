@@ -12,12 +12,12 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -686,7 +686,7 @@ func TestHandler_Metrics(t *testing.T) {
 	time.Sleep(100 * time.Millisecond)
 
 	// Check that metrics were updated.
-	// luxfi/metric.NewRegistry() returns a no-op registry unless the
+	// lux.network/metric.NewRegistry() returns a no-op registry unless the
 	// build tag `metrics` is set; under no-op Gather() always yields
 	// zero families. Skip the emission assertion in that mode — the
 	// handler-side wiring (MustRegister, counter updates) has already
@@ -695,7 +695,7 @@ func TestHandler_Metrics(t *testing.T) {
 	families, err := registry.Gather()
 	assert.NoError(t, err)
 	if len(families) == 0 {
-		t.Skip("luxfi/metric noop registry — re-run with `-tags metrics` to verify emission")
+		t.Skip("lux.network/metric noop registry — re-run with `-tags metrics` to verify emission")
 	}
 	assert.Greater(t, len(families), 0)
 }

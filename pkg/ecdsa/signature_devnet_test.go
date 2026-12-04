@@ -10,17 +10,17 @@ import (
 	"time"
 
 	"github.com/cronokirby/saferith"
-	luxcrypto "github.com/luxfi/crypto"
-	gethcommon "github.com/luxfi/geth/common"
-	gethtypes "github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethclient"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	luxcrypto "lux.network/crypto"
+	gethcommon "lux.network/geth/common"
+	gethtypes "lux.network/geth/core/types"
+	"lux.network/geth/ethclient"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // TestSigEthereum_LandsEVMTxOnDevnet is the live end-to-end proof that a
 // signature emitted through SigEthereum — the exact helper the mpcd signing
 // sessions and KMS /sign now use — is accepted as a real transaction by a
-// luxfi/evm node. It signs an EIP-155 legacy tx with the deployer key via
+// lux.network/evm node. It signs an EIP-155 legacy tx with the deployer key via
 // SigEthereum, recovers the sender locally, broadcasts it, and asserts the
 // receipt lands successfully. EIP-155 (chainID-protected) is used because Lux
 // rejects unprotected pre-155 txs — the very reason the KMS sig format matters.
@@ -46,7 +46,7 @@ func TestSigEthereum_LandsEVMTxOnDevnet(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ToECDSA: %v", err)
 	}
-	// luxfi/crypto carries its own common.Address type distinct from geth's;
+	// lux.network/crypto carries its own common.Address type distinct from geth's;
 	// bridge by raw bytes so the tx/signer path stays in geth's type world.
 	from := gethcommon.BytesToAddress(luxcrypto.PubkeyToAddress(gethKey.PublicKey).Bytes())
 

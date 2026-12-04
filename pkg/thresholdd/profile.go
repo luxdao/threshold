@@ -28,12 +28,12 @@ import (
 //
 // Why this is a thin abstraction (not a registry import):
 //
-//   - luxfi/threshold MUST NOT pick up a dependency on
-//     luxfi/consensus/config (that module pulls validators, FPC,
+//   - lux.network/threshold MUST NOT pick up a dependency on
+//     lux.network/consensus/config (that module pulls validators, FPC,
 //     bridge profile, etc. — far more than this gate needs and a
 //     painful cascade on every consensus bump). Instead we expose a
-//     tiny ChainProfileResolver interface; the embedder (luxfi/mpc
-//     or luxfi/node) supplies an adapter that calls
+//     tiny ChainProfileResolver interface; the embedder (lux.network/mpc
+//     or lux.network/node) supplies an adapter that calls
 //     config.ProfileByID under the hood.
 //
 // Boundary contract:
@@ -87,7 +87,7 @@ const (
 	// this profile — see package doc for the rationale.
 	ProfileUnknown Profile = 0
 
-	// ProfileStrictPQ corresponds to luxfi/consensus/config
+	// ProfileStrictPQ corresponds to lux.network/consensus/config
 	// ProfileStrictPQ (0x01) AND ProfileFIPS (0x03) — the profiles
 	// whose IsPQ() returns true. Either profile demands a refusal
 	// here because both forbid the single-party dealer shortcut on
@@ -102,7 +102,7 @@ const (
 )
 
 // String returns the canonical lowercase profile name (mirrors
-// luxfi/consensus/config.ProfileID.String).
+// lux.network/consensus/config.ProfileID.String).
 func (p Profile) String() string {
 	switch p {
 	case ProfileStrictPQ:
@@ -117,8 +117,8 @@ func (p Profile) String() string {
 // ChainProfileResolver maps a chain ID (the ChainID field on
 // signCtxParams, transported in the ZAP SignCtxRequest envelope) to
 // the chain's active Profile. The resolver lives on the embedder side so this
-// package does not import luxfi/consensus/config; luxfi/mpc and
-// luxfi/node each wire their own resolver from genesis manifest /
+// package does not import lux.network/consensus/config; lux.network/mpc and
+// lux.network/node each wire their own resolver from genesis manifest /
 // runtime profile state.
 //
 // Implementations MUST be safe for concurrent use. Returning
@@ -187,7 +187,7 @@ var ErrRefusedUnderStrictPQ = errors.New("operation refused on strict-PQ chain p
 // the top. Verification / authorisation / audit logic does NOT
 // braid into the gate — they stay in their lanes. Mirrors the
 // classical-precompile profile gate
-// (luxfi/precompile/contract.RefuseUnderStrictPQ) so the project
+// (lux.network/precompile/contract.RefuseUnderStrictPQ) so the project
 // has one obvious way to express "refuse on strict-PQ".
 //
 // op is the human-readable operation tag (e.g. "pulsar.sign_ctx",

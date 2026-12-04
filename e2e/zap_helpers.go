@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 // zap_helpers.go — ZAP-side dispatcher harness for the e2e tests.

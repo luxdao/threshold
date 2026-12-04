@@ -36,8 +36,8 @@ The Lux profile pins two ciphersuites:
 
 | Ciphersuite | LP | Use case |
 |---|---|---|
-| **FROST(Ed25519, SHA-512)** | [LP-4711](https://github.com/luxfi/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) | Cosmos / Solana / SR25519 chains |
-| **FROST(secp256k1, SHA-256, Taproot)** | [LP-4712](https://github.com/luxfi/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) | Bitcoin Schnorr / Taproot |
+| **FROST(Ed25519, SHA-512)** | [LP-4711](https://github.com/luxdao/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) | Cosmos / Solana / SR25519 chains |
+| **FROST(secp256k1, SHA-256, Taproot)** | [LP-4712](https://github.com/luxdao/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) | Bitcoin Schnorr / Taproot |
 
 See `PARAMS.md` for parameter-set details and threshold ranges.
 
@@ -50,8 +50,8 @@ threshold orchestration layer (`internal/round`, `internal/party`,
 `pkg/protocol`) and the LSS dynamic-resharing wrapper (`lss/lss_frost.go`).
 
 Compare to siblings:
-- `luxfi/pulsar` — Tier A (mechanized refinement vs FIPS 204)
-- `luxfi/corona` — Tier B (no FIPS anchor, honest no-proof disclosure)
+- `lux.network/pulsar` — Tier A (mechanized refinement vs FIPS 204)
+- `lux.network/corona` — Tier B (no FIPS anchor, honest no-proof disclosure)
 - `protocols/frost` (this) — Tier B (upstream IETF draft is construction, Lux profile gap)
 - `protocols/cmp` — Tier B
 - `protocols/bls` — Tier B
@@ -60,18 +60,18 @@ Compare to siblings:
 
 | Dep | Role |
 |---|---|
-| `luxfi/crypto/curve25519` (Ed25519 path) | underlying Ed25519 primitive |
-| `luxfi/crypto/secp256k1` (Taproot path) | underlying secp256k1 + Schnorr primitive |
-| `luxfi/threshold/internal/round` | round-state machine |
-| `luxfi/threshold/internal/party` | party-id ordering, validation |
-| `luxfi/threshold/internal/hash` | domain-separated hashing per ciphersuite |
-| `luxfi/threshold/pkg/protocol` | protocol type system |
+| `lux.network/crypto/curve25519` (Ed25519 path) | underlying Ed25519 primitive |
+| `lux.network/crypto/secp256k1` (Taproot path) | underlying secp256k1 + Schnorr primitive |
+| `lux.network/threshold/internal/round` | round-state machine |
+| `lux.network/threshold/internal/party` | party-id ordering, validation |
+| `lux.network/threshold/internal/hash` | domain-separated hashing per ciphersuite |
+| `lux.network/threshold/pkg/protocol` | protocol type system |
 
 ## Consumed by
 
-- `luxfi/threshold/protocols/lss/lss_frost.go` — LSS-FROST adapter (dynamic resharing)
-- `luxfi/mpc/` — production custody service
-- `luxfi/threshold/cmd/threshold-cli/` — CLI
+- `lux.network/threshold/protocols/lss/lss_frost.go` — LSS-FROST adapter (dynamic resharing)
+- `lux.network/mpc/` — production custody service
+- `lux.network/threshold/cmd/threshold-cli/` — CLI
 
 ## Cross-references
 
@@ -81,7 +81,7 @@ Compare to siblings:
 - `TEST-VECTORS.md` — KAT format + upstream CFRG vectors
 - `SECURITY.md` — threat model + responsible disclosure
 - `PARAMS.md` — ciphersuite + threshold range registry
-- [LP-4710](https://github.com/luxfi/LPs/blob/main/LPs/lp-4710-frost-threshold-signature-precompile.md) — FROST precompile
-- [LP-4711](https://github.com/luxfi/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) — Ed25519 ciphersuite
-- [LP-4712](https://github.com/luxfi/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) — secp256k1 Taproot
-- [LP-4700](https://github.com/luxfi/LPs/blob/main/LPs/lp-4700-threshold-mpc-family-umbrella.md) — threshold-MPC family umbrella
+- [LP-4710](https://github.com/luxdao/LPs/blob/main/LPs/lp-4710-frost-threshold-signature-precompile.md) — FROST precompile
+- [LP-4711](https://github.com/luxdao/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) — Ed25519 ciphersuite
+- [LP-4712](https://github.com/luxdao/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) — secp256k1 Taproot
+- [LP-4700](https://github.com/luxdao/LPs/blob/main/LPs/lp-4700-threshold-mpc-family-umbrella.md) — threshold-MPC family umbrella

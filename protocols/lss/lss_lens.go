@@ -33,7 +33,7 @@
 // What this adapter must NOT do:
 //
 //   - Reimplement Lens VSR math (commits, complaints, transcript). That
-//     lives in github.com/luxfi/lens/reshare and is called via
+//     lives in lux.network/lens/reshare and is called via
 //     lens.KeyEra.Reshare.
 //   - Inherit ECDSA-specific assumptions from LSS-CMP / LSS-FROST stub
 //     (auxiliary secrets w, q; multiplicative nonce blinding). FROST's
@@ -50,14 +50,14 @@ import (
 	"io"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
 
-	"github.com/luxfi/lens/hash"
-	"github.com/luxfi/lens/keyera"
-	"github.com/luxfi/lens/primitives"
-	"github.com/luxfi/lens/reshare"
-	lensThreshold "github.com/luxfi/lens/threshold"
+	"lux.network/lens/hash"
+	"lux.network/lens/keyera"
+	"lux.network/lens/primitives"
+	"lux.network/lens/reshare"
+	lensThreshold "lux.network/lens/threshold"
 )
 
 // LensConfig is the LSS-Lens adapter's per-party configuration.

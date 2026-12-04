@@ -11,7 +11,7 @@
 (*   the Pulsar Class-N1 statement: the threshold-produced signature    *)
 (*   is byte-identical to a single-party IETF BLS signature on the      *)
 (*   Lagrange-reconstructed master secret, verifiable under any          *)
-(*   draft-conformant BLS verifier (`luxfi/crypto/bls`,                  *)
+(*   draft-conformant BLS verifier (`lux.network/crypto/bls`,                  *)
 (*   `cloudflare/circl/sign/bls`).                                       *)
 (*                                                                      *)
 (* Claim                                                                *)

@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // crsSeed is fixed for the tests. Consensus supplies it in production.

@@ -3,12 +3,12 @@ package sign
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/ot"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	zksch "github.com/luxfi/threshold/pkg/zk/sch"
+	"lux.network/threshold/internal/ot"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	zksch "lux.network/threshold/pkg/zk/sch"
 )
 
 // message2R is the last message sent by the Receiver.

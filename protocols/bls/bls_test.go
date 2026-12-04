@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	blsThreshold "github.com/luxfi/threshold/protocols/bls"
+	"lux.network/threshold/pkg/party"
+	blsThreshold "lux.network/threshold/protocols/bls"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

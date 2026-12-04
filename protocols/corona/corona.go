@@ -1,18 +1,18 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package corona wires the github.com/luxfi/corona Module-LWE threshold
+// Package corona wires the lux.network/corona Module-LWE threshold
 // signature kernel (the Ringtail/Raccoon line, q=0x1000000004A01) into the
 // threshold orchestration layer's round-based protocol framework
-// (github.com/luxfi/threshold/internal/round).
+// (lux.network/threshold/internal/round).
 //
 // Corona is distinct from Pulsar: both are Module-LWE threshold schemes, but
-// Pulsar (github.com/luxfi/pulsar) is FIPS-204/ML-DSA byte-equal (q=8380417)
+// Pulsar (lux.network/pulsar) is FIPS-204/ML-DSA byte-equal (q=8380417)
 // while Corona is the Ringtail/Raccoon construction (q=0x1000000004A01, 48-bit).
 //
 // Layer separation
 //
-//	corona (math kernel, github.com/luxfi/corona)
+//	corona (math kernel, lux.network/corona)
 //	  ├── primitives, sign, threshold, reshare, dkg2, keyera
 //	  └── single-process API; deterministic; KAT-replayable.
 //
@@ -33,10 +33,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/corona/keyera"
-	"github.com/luxfi/corona/threshold"
+	"lux.network/corona/keyera"
+	"lux.network/corona/threshold"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // Aliases for kernel types so callers do not have to import corona
@@ -54,12 +54,12 @@ type (
 
 	// CoronaKeyEraID is a monotonically increasing identifier for a
 	// key era; bumped only at Reanchor. Aliased to the canonical
-	// luxfi/corona/keyera.CoronaKeyEraID.
+	// lux.network/corona/keyera.CoronaKeyEraID.
 	CoronaKeyEraID = keyera.CoronaKeyEraID
 
 	// CoronaGroupID identifies one Corona group for partitioned-set
 	// deployments (each group has its own GroupKey lineage). Aliased
-	// to luxfi/corona/keyera.CoronaGroupID.
+	// to lux.network/corona/keyera.CoronaGroupID.
 	CoronaGroupID = keyera.CoronaGroupID
 
 	// GroupKey is the persistent (A, bTilde) public key. Pointer is
@@ -130,7 +130,7 @@ func Bootstrap(t int, validators []party.ID, groupID CoronaGroupID, eraID Corona
 // preserving GroupKey. The kernel runs in-process. For distributed
 // deployments, the consensus layer wraps this in the full VSR exchange
 // (commits, complaints, activation cert) defined in
-// github.com/luxfi/corona/reshare.
+// lux.network/corona/reshare.
 //
 // rand defaults to crypto/rand.Reader.
 func Reshare(era *KeyEra, newValidators []party.ID, newThreshold int, randSource io.Reader) (*EpochShareState, error) {

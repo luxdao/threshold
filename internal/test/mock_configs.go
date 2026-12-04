@@ -3,11 +3,11 @@ package test
 import (
 	"io"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/config"
 )
 
 // CreateMockLSSConfigs creates mock LSS configs for testing

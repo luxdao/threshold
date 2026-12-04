@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/math/sample"
 	"github.com/stretchr/testify/assert"
 )
 

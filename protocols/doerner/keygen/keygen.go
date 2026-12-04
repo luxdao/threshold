@@ -5,15 +5,15 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/internal/bip32"
-	"github.com/luxfi/threshold/internal/ot"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/internal/bip32"
+	"lux.network/threshold/internal/ot"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
 )
 
 // ConfigReceiver holds the results of key generation for the receiver.

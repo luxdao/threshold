@@ -3,13 +3,13 @@ package reshare
 
 import (
 	"fmt"
-	"github.com/luxfi/threshold/internal/types"
+	"lux.network/threshold/internal/types"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/lss/config"
 )
 
 // Start initiates the LSS resharing protocol.

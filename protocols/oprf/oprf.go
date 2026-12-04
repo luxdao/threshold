@@ -54,9 +54,9 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/party"
 )
 
 // The suite. contextString is "OPRFV1-" ‖ I2OSP(mode,1) ‖ "-" ‖ identifier with

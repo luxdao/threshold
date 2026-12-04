@@ -6,7 +6,7 @@ hierarchical quorum architecture of [LP-045](../../../lps/LP-045-hierarchical-qu
 ## Build
 
 ```bash
-cd github.com/luxfi/threshold
+cd lux.network/threshold
 go build ./cmd/mldsa-bench/
 ```
 

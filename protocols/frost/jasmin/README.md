@@ -51,7 +51,7 @@ The Lux profile cites:
   constant-time scalar field arithmetic and Edwards curve scalar
   multiplication (filippo.io/edwards25519 derived).
 - **BIP-340**: `crypto/secp256k1` (the cloudflare/circl
-  secp256k1 backend used by `luxfi/crypto/secp256k1`). CT
+  secp256k1 backend used by `lux.network/crypto/secp256k1`). CT
   inheritance via circl's constant-time secp256k1 implementation.
 
 The single-party Jazz stubs in `single-party/` document the function

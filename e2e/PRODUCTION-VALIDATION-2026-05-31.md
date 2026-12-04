@@ -1,9 +1,9 @@
 # PQ Threshold MPC Custody — Production Validation
 
 **Date:** 2026-05-31
-**Module:** `github.com/luxfi/threshold/e2e`
+**Module:** `lux.network/threshold/e2e`
 **Cluster:** `do-sfo3-lux-k8s`, namespace `lux-testnet` (networkID=2)
-**luxd image:** `ghcr.io/luxfi/node:v1.28.5` (5 validators, all bootstrapped)
+**luxd image:** `oci.hanzo.ai/luxdao/node:v1.28.5` (5 validators, all bootstrapped)
 **Public RPC:** `http://134.199.187.16:9640/v1/chain/C/rpc` (C-Chain ID 0x17870 = 96368)
 **Host:** Apple M1 Max, 10 cores, Go 1.26.3, darwin/arm64
 
@@ -121,7 +121,7 @@ For corona (no FIPS standard exists for Ring-LWE; the external verifier
 is the corona kernel `VerifyBytes` invoked outside any threshold/luxd
 code path):
 ```go
-import coronaThreshold "github.com/luxfi/corona/threshold"
+import coronaThreshold "lux.network/corona/threshold"
 
 // 1. Dispatcher produced raw GroupKey wire bytes + raw Signature wire bytes.
 // 2. No envelope stripping — corona publishes the canonical wire format directly.
@@ -189,18 +189,18 @@ environment — provide a funded key and re-run.
 
 ## Failures and architectural notes
 
-### luxfi/node@v1.27.8 is unpublished
+### lux.network/node@v1.27.8 is unpublished
 
 `go build ./...` against `threshold/main` fails with:
 ```
-github.com/luxfi/node@v1.27.8: reading github.com/luxfi/node/go.mod
+lux.network/node@v1.27.8: reading lux.network/node/go.mod
   at revision v1.27.8: unknown revision v1.27.8
 ```
 
 The go.mod chain pulls a transitive dep pinned to an unpublished node
 tag (v1.27 went 0,1,2,3,4,5,6,7,9,10,11,12,13,14,16,17,…; v1.27.8 was
 skipped at the tag layer). The e2e harness adds a single
-`replace github.com/luxfi/node => ../node` directive at the bottom of
+`replace lux.network/node => ../node` directive at the bottom of
 `go.mod` to point at the workspace checkout — that is the same source
 tree that built the testnet luxd image (HEAD = 6564bf200c on `main`).
 
@@ -262,7 +262,7 @@ are generated, not a true Shamir split).
 |--------|---------|------------|
 | **pulsar** | **PASS** | Production-ready as the off-chain custody primitive for ML-DSA-65 threshold signing. Wire bytes verify under `cloudflare/circl/sign/mldsa/mldsa65` directly. Performance is workable (median 52ms sign). For on-chain precompile bridging, add a `pulsar.sign_ctx` dispatcher method. |
 | **magnetar** | **PASS** | Production-ready as the per-validator standalone SLH-DSA primary path. Wire bytes verify under `cloudflare/circl/sign/slhdsa` directly. Sign cost is ~21s (FIPS 205 SHAKE-192s is intentionally slow — that is the SLH-DSA tradeoff); usable for low-frequency / high-value custody but NOT for per-block consensus. For on-chain precompile bridging, add a `magnetar.sign_ctx` dispatcher method. |
-| **corona** | **PASS (conditional)** | Custody-grade Ring-LWE threshold signing works end-to-end at the dispatcher surface. Sign cost is ~7s (acceptable for custody, marginal for consensus). NO external `circl`-equivalent verifier exists because there is no FIPS standard for Ring-LWE; relying parties must depend on the `luxfi/corona/threshold` library directly. Condition: relying-party tooling must vendor the corona kernel. The trust-model boundary (the dispatcher's `keygen` is trusted-dealer; chain-genesis must use `corona/keyera.Bootstrap` Pedersen-DKG) is documented in `pkg/thresholdd/corona.go` lines 27–35. |
+| **corona** | **PASS (conditional)** | Custody-grade Ring-LWE threshold signing works end-to-end at the dispatcher surface. Sign cost is ~7s (acceptable for custody, marginal for consensus). NO external `circl`-equivalent verifier exists because there is no FIPS standard for Ring-LWE; relying parties must depend on the `lux.network/corona/threshold` library directly. Condition: relying-party tooling must vendor the corona kernel. The trust-model boundary (the dispatcher's `keygen` is trusted-dealer; chain-genesis must use `corona/keyera.Bootstrap` Pedersen-DKG) is documented in `pkg/thresholdd/corona.go` lines 27–35. |
 
 ## Reproducibility
 
@@ -283,4 +283,4 @@ different cluster.
 - `~/work/lux/threshold/e2e/production_validation_test.go` — main per-scheme keygen → sign → strip → external verify driver, plus chain + precompile liveness probes.
 - `~/work/lux/threshold/e2e/wire_capture_test.go` — SHA-256 captures for byte-identity reproduction.
 - `~/work/lux/threshold/e2e/bench_test.go` — repeated-iteration wall-clock distributions for median / p99.
-- `~/work/lux/threshold/go.mod` — adds `replace github.com/luxfi/node => ../node` (the unpublished-tag workaround documented above).
+- `~/work/lux/threshold/go.mod` — adds `replace lux.network/node => ../node` (the unpublished-tag workaround documented above).

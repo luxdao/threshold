@@ -116,7 +116,7 @@ All live under `pkg/zk/*` in the threshold orchestration repo.
 ## §4 What this spec does NOT cover
 
 - The CGGMP21 construction's security proof — see CCS '21.
-- The secp256k1 primitive — see `luxfi/crypto/secp256k1`.
+- The secp256k1 primitive — see `lux.network/crypto/secp256k1`.
 - The Paillier encryption scheme — see `pkg/paillier` README.
 - Implementation correctness vs the construction — see
   `PROOF-CLAIMS.md` (honest scope).

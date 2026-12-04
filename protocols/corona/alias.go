@@ -4,21 +4,21 @@
 package corona
 
 // Additional re-exports of the corona/threshold kernel that consensus
-// (luxfi/consensus) consumes through the threshold/protocols/corona
+// (lux.network/consensus) consumes through the threshold/protocols/corona
 // alias surface. corona.go already re-exports the round-based signing
 // types (Signer, KeyShare, GroupKey, Round1Data, Round2Data, Signature)
 // plus Verify / NewSigner. This file extends the surface to cover the
 // fresh-keygen and batch-verification helpers.
 //
-// Layering: consensus imports github.com/luxfi/threshold/protocols/corona;
-// this file routes those calls into github.com/luxfi/corona/threshold so
+// Layering: consensus imports lux.network/threshold/protocols/corona;
+// this file routes those calls into lux.network/corona/threshold so
 // consensus does not depend directly on the corona module. The
 // underlying implementation is unchanged.
 
 import (
 	"io"
 
-	"github.com/luxfi/corona/threshold"
+	"lux.network/corona/threshold"
 )
 
 // Params holds the ring parameters for the Corona kernel. Aliased to

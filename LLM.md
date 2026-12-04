@@ -90,23 +90,23 @@ Key constants in `internal/params/params.go`:
 Use luxfi packages exclusively:
 ```go
 import (
-    "github.com/luxfi/threshold/pkg/..."
-    "github.com/luxfi/threshold/internal/..."
-    "github.com/luxfi/threshold/protocols/..."
+    "lux.network/threshold/pkg/..."
+    "lux.network/threshold/internal/..."
+    "lux.network/threshold/protocols/..."
 )
 ```
 
-Use `luxfi/crypto`, `luxfi/log`, `luxfi/zmq` exclusively.
+Use `lux.network/crypto`, `lux.network/log`, `lux.network/zmq` exclusively.
 
 ## thresholdd — unified JSON-RPC dispatcher
 
 The dispatcher itself lives in **`pkg/thresholdd/`** (importable
-package: `github.com/luxfi/threshold/pkg/thresholdd`). Two startup
+package: `lux.network/threshold/pkg/thresholdd`). Two startup
 paths consume the same `NewServer()`:
 
 1. **`cmd/thresholdd/`** — standalone CLI binary used for development,
    CI, and the JSON-RPC test rig in `pkg/thresholdd/thresholdd_test.go`.
-2. **`luxfi/mpc`'s production daemon `mpcd`** — embeds the dispatcher
+2. **`lux.network/mpc`'s production daemon `mpcd`** — embeds the dispatcher
    on `--threshold-listen` (default `127.0.0.1:7300`). In production
    there is exactly one daemon: `mpcd`. The standalone `thresholdd`
    exists for dev tooling and as the canonical test surface.
@@ -134,8 +134,8 @@ exposed). `--listen :0` takes a random port for parallel test runs.
 Status per scheme:
 - `cggmp21` — full keygen + sign via `protocols/cmp` (CGGMP21 fork)
 - `frost` — full RFC 9591 secp256k1 via `protocols/frost`
-- `pulsar` — full Pulsar M-LWE via `luxfi/corona/threshold`
-- `corona` — full Corona R-LWE via `luxfi/threshold/protocols/corona`.
+- `pulsar` — full Pulsar M-LWE via `lux.network/corona/threshold`
+- `corona` — full Corona R-LWE via `lux.network/threshold/protocols/corona`.
   Wire-level alias `"Corona"` is accepted on read (deprecated; emit
   `"corona"` on all new clients). Aliases live in `pkg/thresholdd/
   server.go::schemeAliases`; remove an alias once external callers have
@@ -252,9 +252,9 @@ Core:
 - `github.com/fxamacker/cbor/v2` - Binary serialization
 
 Lux:
-- `github.com/luxfi/crypto`
-- `github.com/luxfi/log`
-- `github.com/luxfi/zmq/v4`
+- `lux.network/crypto`
+- `lux.network/log`
+- `lux.network/zmq/v4`
 
 ## References
 

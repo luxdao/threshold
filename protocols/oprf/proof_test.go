@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/party"
 )
 
 // RFC 9497 A.1.2.1 — the first VOPRF vector for ristretto255-SHA512.

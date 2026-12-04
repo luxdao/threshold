@@ -3,11 +3,11 @@ package sign
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/doerner/keygen"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/doerner/keygen"
 )
 
 // StartSignReceiver starts the signature protocol for the receiver.

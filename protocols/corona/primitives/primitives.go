@@ -1,17 +1,17 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package primitives re-exports github.com/luxfi/corona/primitives
+// Package primitives re-exports lux.network/corona/primitives
 // through the threshold/protocols/corona alias surface. Downstream
-// consumers (luxfi/consensus) target this import path so the consensus
+// consumers (lux.network/consensus) target this import path so the consensus
 // engine does not depend directly on the corona module.
 package primitives
 
 import (
 	"math/big"
 
-	"github.com/luxfi/corona/primitives"
-	"github.com/luxfi/lattice/v7/ring"
+	"lux.network/corona/primitives"
+	"lux.network/lattice/v7/ring"
 )
 
 // ComputeLagrangeCoefficients returns the Lagrange coefficients for

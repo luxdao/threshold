@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
-// The corona package is a thin alias surface over luxfi/corona/{keyera,threshold}.
+// The corona package is a thin alias surface over lux.network/corona/{keyera,threshold}.
 // These tests pin the argument-validation contracts in Bootstrap / Reshare /
 // Reanchor / ShareForParty and the alias-surface round-trip for the trusted-
 // dealer keygen + Verify / VerifyBatch / VerifyBatchAll. They are package

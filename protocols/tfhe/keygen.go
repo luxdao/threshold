@@ -19,10 +19,10 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/core/rlwe"
-	"github.com/luxfi/lattice/v7/multiparty"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/core/rlwe"
+	"lux.network/lattice/v7/multiparty"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // Public is a member's broadcast contribution to the collective public key,

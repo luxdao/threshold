@@ -13,8 +13,8 @@
 | C | Implementation only; no submission scaffold | past state |
 
 Cross-suite comparison:
-- `luxfi/pulsar` — Tier A
-- `luxfi/corona` — Tier B
+- `lux.network/pulsar` — Tier A
+- `lux.network/corona` — Tier B
 - `protocols/cmp` (this) — Tier B
 - `protocols/frost` — Tier B
 - `protocols/bls` — Tier B
@@ -29,7 +29,7 @@ standardized threshold-ECDSA). The Lux profile targets:
 | Lux-profile precompile spec | LP-4720 | **Final** |
 | Lux-profile precompile package (this dir) | 7 docs (README/SPEC/SUBMISSION-STATUS/PROOF-CLAIMS/PARAMS/TEST-VECTORS/SECURITY) | **Tier B in progress** |
 | Academic/IETF formal submission | NIST has no MPTC track for threshold-ECDSA; possible CFRG draft authorship is roadmap | not pursued |
-| ACVP / CAVP for the underlying ECDSA | Tracks `luxfi/crypto/secp256k1` upstream — not separately validated here | n/a |
+| ACVP / CAVP for the underlying ECDSA | Tracks `lux.network/crypto/secp256k1` upstream — not separately validated here | n/a |
 
 The Lux production target is a Tier A submission tarball under
 `scripts/cut-submission.sh` bundling SPEC + ref impl + KAT + interop.

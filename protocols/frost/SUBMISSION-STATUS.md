@@ -13,8 +13,8 @@
 | C | Implementation only; no submission scaffold | past state |
 
 Cross-suite comparison:
-- `luxfi/pulsar` — Tier A (full submission package, mechanized refinement vs FIPS 204)
-- `luxfi/corona` — Tier B (honest no-mechanized-proof disclosure)
+- `lux.network/pulsar` — Tier A (full submission package, mechanized refinement vs FIPS 204)
+- `lux.network/corona` — Tier B (honest no-mechanized-proof disclosure)
 - `protocols/frost` (this) — Tier B (Lux profile of upstream CFRG draft)
 - `protocols/cmp` — Tier B
 - `protocols/bls` — Tier B

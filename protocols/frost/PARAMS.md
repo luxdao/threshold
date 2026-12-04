@@ -16,7 +16,7 @@ The Lux profile deploys exactly two ciphersuites:
 | Hash | SHA-512 |
 | Transcript-binding tag | `lux-frost-ed25519-v1` |
 | Signature size | 64 bytes (compressed point + scalar) |
-| LP | [LP-4711](https://github.com/luxfi/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) |
+| LP | [LP-4711](https://github.com/luxdao/LPs/blob/main/LPs/lp-4711-frost-ed25519-ciphersuite.md) |
 | Single-party verifier | `crypto/ed25519` (Go stdlib) |
 
 ### 1.2 FROST(secp256k1, SHA-256) + Taproot
@@ -28,7 +28,7 @@ The Lux profile deploys exactly two ciphersuites:
 | Hash | SHA-256 |
 | Transcript-binding tag | `lux-frost-secp256k1-taproot-v1` |
 | Signature size | 64 bytes (x-only point + scalar, BIP-340) |
-| LP | [LP-4712](https://github.com/luxfi/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) |
+| LP | [LP-4712](https://github.com/luxdao/LPs/blob/main/LPs/lp-4712-frost-secp256k1-taproot-ciphersuite.md) |
 | Single-party verifier | BIP-340 Taproot verification |
 
 ## §2 Threshold ranges

@@ -3,9 +3,9 @@ package presign
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 var _ round.Round = (*sign2)(nil)

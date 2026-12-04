@@ -3,11 +3,11 @@ package adapters
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
-	frostconfig "github.com/luxfi/threshold/protocols/frost/keygen"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
+	frostconfig "lux.network/threshold/protocols/frost/keygen"
 )
 
 // FROSTConfigAdapter wraps a FROST config to implement ThresholdConfig

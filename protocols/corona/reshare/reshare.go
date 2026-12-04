@@ -1,9 +1,9 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package reshare re-exports github.com/luxfi/corona/reshare through
+// Package reshare re-exports lux.network/corona/reshare through
 // the threshold/protocols/corona alias surface. Downstream consumers
-// (luxfi/consensus) target this import path so the consensus engine
+// (lux.network/consensus) target this import path so the consensus engine
 // does not depend directly on the corona module.
 //
 // The activation circuit-breaker (VerifyActivation + ActivationCert)
@@ -12,8 +12,8 @@
 package reshare
 
 import (
-	"github.com/luxfi/corona/hash"
-	"github.com/luxfi/corona/reshare"
+	"lux.network/corona/hash"
+	"lux.network/corona/reshare"
 )
 
 // HashSuite is the hash-family identifier the activation transcript

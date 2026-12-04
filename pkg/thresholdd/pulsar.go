@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"sync"
 
-	pulsar "github.com/luxfi/pulsar/pkg/pulsar"
+	pulsar "lux.network/pulsar/pkg/pulsar"
 )
 
-// pulsarScheme wires luxfi/pulsar (Module-LWE FIPS 204 ML-DSA-65
+// pulsarScheme wires lux.network/pulsar (Module-LWE FIPS 204 ML-DSA-65
 // post-quantum threshold signatures) into the dispatcher's scheme surface.
 //
 // Wire-format contract: pulsar publishes canonical MarshalBinary /
@@ -257,7 +257,7 @@ func (s *pulsarScheme) Sign(p signParams) (signResult, error) {
 // under the session's group public key, so callers can produce signatures
 // that satisfy the on-chain EVM precompile's domain-separation contract:
 //
-//	`lux-evm-precompile-mldsa-v1`   → luxfi/precompile/mldsa
+//	`lux-evm-precompile-mldsa-v1`   → lux.network/precompile/mldsa
 //	(pub.VerifySignatureCtx(msg, sig, ctx))
 //
 // Wire bytes: PULS-framed (Signature.MarshalBinary) — bit-identical to a

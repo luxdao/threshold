@@ -7,9 +7,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/adapters"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -335,7 +335,7 @@ func TestSolanaFeatures(t *testing.T) {
 // TestCoronaPQAdapter (research preview only) lives in
 // corona_external_test.go behind -tags=researchpreview, mirroring the
 // LSS-side adapter gate. Production builds: route post-quantum
-// threshold through luxfi/threshold/protocols/corona instead. See the
+// threshold through lux.network/threshold/protocols/corona instead. See the
 // disclosure block at the top of adapters/corona.go.
 
 // Benchmark tests

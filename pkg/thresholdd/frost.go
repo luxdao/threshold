@@ -7,15 +7,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/frost"
-	frostkeygen "github.com/luxfi/threshold/protocols/frost/keygen"
-	frostsign "github.com/luxfi/threshold/protocols/frost/sign"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/frost"
+	frostkeygen "lux.network/threshold/protocols/frost/keygen"
+	frostsign "lux.network/threshold/protocols/frost/sign"
 )
 
-// frostScheme wires luxfi/threshold/protocols/frost (RFC 9591) into
+// frostScheme wires lux.network/threshold/protocols/frost (RFC 9591) into
 // the dispatcher's scheme surface. secp256k1 group only — the
 // registry's policyId is "SCHNORR-SECP256K1-FROST-RFC9591".
 type frostScheme struct {

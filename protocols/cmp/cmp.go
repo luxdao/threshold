@@ -1,16 +1,16 @@
 package cmp
 
 import (
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp/config"
-	"github.com/luxfi/threshold/protocols/cmp/keygen"
-	"github.com/luxfi/threshold/protocols/cmp/presign"
-	"github.com/luxfi/threshold/protocols/cmp/sign"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp/config"
+	"lux.network/threshold/protocols/cmp/keygen"
+	"lux.network/threshold/protocols/cmp/presign"
+	"lux.network/threshold/protocols/cmp/sign"
 )
 
 // Config represents the stored state of a party who participated in a successful `Keygen` protocol.

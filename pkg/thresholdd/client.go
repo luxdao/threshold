@@ -3,7 +3,7 @@ package thresholdd
 
 // client.go — ZAP client for the threshold dispatcher.
 //
-// Go consumers (luxfi/mpc's production embedders, e2e tests, the
+// Go consumers (lux.network/mpc's production embedders, e2e tests, the
 // dispatcher's own bench harness) build a *ZapClient via
 // ConnectZap(addr, opts...) and invoke per-scheme methods. The
 // TS-side counterpart in teleport/mpc/src/signers/rpc.ts is pending
@@ -30,7 +30,7 @@ import (
 	"sync"
 	"time"
 
-	zap "github.com/luxfi/zap"
+	zap "lux.network/zap"
 )
 
 // ZapClient is a process-local ZAP transport client for thresholdd.

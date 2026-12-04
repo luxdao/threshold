@@ -51,7 +51,7 @@ security argument.
 
 | Risk | Mitigation |
 |---|---|
-| Insecure Paillier-modulus storage | Use `luxfi/kms` for custody |
+| Insecure Paillier-modulus storage | Use `lux.network/kms` for custody |
 | Replay across sessions | Session-ID is bound into transcript hash |
 | Validator-set rotation without refresh | LSS-CMP adapter mandates resharing on validator-set delta |
 | Presignature reuse | Each presignature is single-use; reuse detected by signing-round logic |
@@ -60,7 +60,7 @@ security argument.
 ## §4 Responsible disclosure
 
 Security issues should be reported to `security@lux.network`. See
-`luxfi/threshold/SECURITY.md` (repo-level) for the umbrella policy.
+`lux.network/threshold/SECURITY.md` (repo-level) for the umbrella policy.
 
 DO NOT file security-sensitive issues in the public GitHub tracker.
 

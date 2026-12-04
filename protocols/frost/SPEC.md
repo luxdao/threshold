@@ -85,8 +85,8 @@ This domain separation prevents cross-ciphersuite replay.
 
 - The underlying FROST construction's security proof — see Komlo-
   Goldberg 2020 + the latest CFRG draft.
-- The Ed25519 or secp256k1 primitive — see `luxfi/crypto/curve25519`
-  and `luxfi/crypto/secp256k1`.
+- The Ed25519 or secp256k1 primitive — see `lux.network/crypto/curve25519`
+  and `lux.network/crypto/secp256k1`.
 - Implementation correctness vs the construction — see
   `PROOF-CLAIMS.md` (honest scope).
 - The submission tarball cut process — see `SUBMISSION-STATUS.md`.

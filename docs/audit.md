@@ -1,8 +1,8 @@
 # Security Audit Status
 
 This document describes the current security-review posture of the
-`luxfi/threshold` library and tracks the status of external audits.
-It resolves [#5](https://github.com/luxfi/threshold/issues/5) by making
+`lux.network/threshold` library and tracks the status of external audits.
+It resolves [#5](https://github.com/luxdao/threshold/issues/5) by making
 the audit state explicit instead of linking to a missing document.
 
 ## TL;DR

@@ -31,7 +31,7 @@ The underlying constructions are NOT Lux inventions:
 
 What Lux adds is the **profile**: party-ID encoding, polynomial-degree
 convention (`t − 1`), curve binding (BLS12-381 G1 keys / G2 sigs per
-`luxfi/crypto/bls` ciphersuite), integration with the unified threshold
+`lux.network/crypto/bls` ciphersuite), integration with the unified threshold
 RPC at `pkg/thresholdd/`, and the KAT / interop / security plumbing
 necessary for NIST-style submission packaging.
 
@@ -43,7 +43,7 @@ necessary for NIST-style submission packaging.
 | Tier label | **B** — Lux-profile docs + integration spec gap |
 | Code surface | 2 files, ~386 LOC: `bls.go` + `bls_test.go` |
 | KAT determinism | Not yet enforced cross-runtime (no `cmd/bls_oracle/`) |
-| Interop tests | Inherited from `luxfi/crypto/bls` BLS suite (BLS-G1-KEYS / BLS-G2-SIG ciphersuite) |
+| Interop tests | Inherited from `lux.network/crypto/bls` BLS suite (BLS-G1-KEYS / BLS-G2-SIG ciphersuite) |
 | Formal proof tier | None at this revision — see `PROOF-CLAIMS.md` §3 |
 
 ## Where the code lives
@@ -65,14 +65,14 @@ pkg/thresholdd/        -- exposes bls.{keygen,sign,verify} over JSON-RPC
 
 ```
 protocols/bls
-   ├── github.com/luxfi/crypto/bls      (single-party BLS, BLS12-381 sig/verify)
+   ├── lux.network/crypto/bls      (single-party BLS, BLS12-381 sig/verify)
    ├── github.com/cloudflare/circl       (BLS12-381 curve arithmetic, G2 points)
    ├── threshold/pkg/math/curve          (BLS12381G1 scalar field, polynomial eval)
    ├── threshold/pkg/math/polynomial     (Shamir polynomial + Lagrange coefficients)
    └── threshold/pkg/party               (party.ID encoding into the scalar field)
 ```
 
-No cycles. The `luxfi/crypto/bls` package is the only upstream BLS
+No cycles. The `lux.network/crypto/bls` package is the only upstream BLS
 primitive surface; threshold logic is layered on top.
 
 ## What this submission package proves (and does not)
@@ -80,13 +80,13 @@ primitive surface; threshold logic is layered on top.
 See `PROOF-CLAIMS.md`. Short version:
 
 - ✓ Implementation matches Boldyreva 2003 + IETF BLS draft + Shamir-Lagrange
-  algebra (by code review + KAT cross-validation against `luxfi/crypto/bls`).
+  algebra (by code review + KAT cross-validation against `lux.network/crypto/bls`).
 - ✓ Aggregated signature byte-verifies against any standard BLS verifier.
 - ✗ No EasyCrypt theory, no Lean bridge, no Jasmin sources.
 - ✗ No DKG — current implementation uses a `TrustedDealer`. Publicly-
   verifiable DKG is a Tier-A gate (see `SUBMISSION-STATUS.md`).
 - ✗ No rogue-key-attack proof-of-possession ceremony at the threshold
-  layer (single-party `luxfi/crypto/bls` handles PoP for the aggregate-
+  layer (single-party `lux.network/crypto/bls` handles PoP for the aggregate-
   signature case; threshold case binds at the verification-share level).
 
 ## Honest gap callout
@@ -120,4 +120,4 @@ See `TEST-VECTORS.md` for KAT format and upstream-vector sources.
 
 ## License
 
-Apache-2.0 (matches the parent `luxfi/threshold` repository).
+Apache-2.0 (matches the parent `lux.network/threshold` repository).

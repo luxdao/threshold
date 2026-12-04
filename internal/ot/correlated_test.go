@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/pool"
 )
 
 func runCorreOTSetup(pl *pool.Pool, hash *hash.Hash) (*CorreOTSendSetup, *CorreOTReceiveSetup, error) {

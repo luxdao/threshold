@@ -3,13 +3,13 @@ package sign
 import (
 	"crypto/rand"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pedersen"
-	zkenc "github.com/luxfi/threshold/pkg/zk/enc"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pedersen"
+	zkenc "lux.network/threshold/pkg/zk/enc"
 )
 
 var _ round.Round = (*round1)(nil)

@@ -3,9 +3,9 @@ package keygen
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	sch "github.com/luxfi/threshold/pkg/zk/sch"
-	"github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/internal/round"
+	sch "lux.network/threshold/pkg/zk/sch"
+	"lux.network/threshold/protocols/cmp/config"
 )
 
 var _ round.Round = (*round5)(nil)

@@ -13,7 +13,7 @@
 //
 // The signer itself — keygen.go, sign.go, combine.go, a_posteriori.go —
 // does not exist yet. Importing this package and calling anything that
-// claims to produce a signature today will fail. Use luxfi/crypto/mldsa
+// claims to produce a signature today will fail. Use lux.network/crypto/mldsa
 // for production ML-DSA — that is the per-validator FIPS 204 primitive
 // shipped through CIRCL, with KAT-pinned determinism. The two are
 // complementary: per-validator ML-DSA is the production identity-proof

@@ -4,7 +4,7 @@
 
 package lss
 
-import "github.com/luxfi/threshold/protocols/lss/adapters"
+import "lux.network/threshold/protocols/lss/adapters"
 
 // createCoronaAdapter is the research-preview tag-split helper. Under
 // `-tags=researchpreview` it returns the LSS-side toy Corona adapter
@@ -12,7 +12,7 @@ import "github.com/luxfi/threshold/protocols/lss/adapters"
 //
 // Production builds get the rejecting variant in factory_corona_prod.go
 // instead, which refuses to instantiate the toy adapter and points the
-// caller at luxfi/threshold/protocols/corona → luxfi/corona (the real
+// caller at lux.network/threshold/protocols/corona → lux.network/corona (the real
 // Ring-LWE production primitive). See the disclosure block in
 // adapters/corona.go for what makes the LSS-side adapter unsuitable
 // for production.

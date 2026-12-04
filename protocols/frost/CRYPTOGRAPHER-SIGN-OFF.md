@@ -1,4 +1,4 @@
-# Cryptographer sign-off — luxfi/threshold/protocols/frost (Lux profile)
+# Cryptographer sign-off — lux.network/threshold/protocols/frost (Lux profile)
 
 > Independent review of the Lux FROST profile package at
 > `~/work/lux/threshold/protocols/frost/` at the commit immediately

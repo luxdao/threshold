@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // TONAdapter implements SignerAdapter for TON blockchain

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/fhe"
+	"lux.network/fhe"
 )
 
 // subsets returns every k-subset of [0,n), as index slices.

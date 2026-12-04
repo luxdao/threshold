@@ -62,7 +62,7 @@ The Lux profile cross-validates against:
 
 - **`crypto/ecdsa`** (Go stdlib) — primary smoke test
 - **Bitcoin Core libsecp256k1** — bridge custody target
-- **`luxfi/geth` ECDSA verifier** — EVM custody target
+- **`lux.network/geth` ECDSA verifier** — EVM custody target
 
 See `cmp_integration_test.go` for the cross-validation harness.
 

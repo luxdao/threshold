@@ -23,7 +23,7 @@
   achievable today; pinned ciphersuites use Ed25519 and secp256k1
   with standard hardness.
 - **Side-channel attacks on the underlying scalar arithmetic**:
-  delegated to `luxfi/crypto/curve25519` and `luxfi/crypto/secp256k1`.
+  delegated to `lux.network/crypto/curve25519` and `lux.network/crypto/secp256k1`.
   Their CT posture is the relevant inheritance; FROST's threshold
   layer adds no new side-channel surface in principle but has not
   been measured (see `PROOF-CLAIMS.md §2.3`).
@@ -49,7 +49,7 @@ are conservative additions.
 
 | Risk | Mitigation |
 |---|---|
-| Key-share leak via insecure storage | Use `luxfi/kms` for share custody |
+| Key-share leak via insecure storage | Use `lux.network/kms` for share custody |
 | Replay across ciphersuites | Lux profile binds via domain-separated transcript tags (see SPEC.md §3.3) |
 | Replay across sessions | Session-ID is bound into the transcript hash |
 | Validator-set rotation without resharing | LSS-FROST adapter mandates resharing on validator-set delta |
@@ -59,7 +59,7 @@ are conservative additions.
 Security issues in the Lux FROST profile should be reported to:
 
 - **`security@lux.network`** — primary contact
-- See `luxfi/threshold/SECURITY.md` (repo-level) for the umbrella policy
+- See `lux.network/threshold/SECURITY.md` (repo-level) for the umbrella policy
 
 DO NOT file security-sensitive issues in the public GitHub tracker.
 

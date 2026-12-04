@@ -5,9 +5,9 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 
-\title{Efficient Threshold ML-DSA\\ (Integration Notes for luxfi/threshold)}
+\title{Efficient Threshold ML-DSA\\ (Integration Notes for lux.network/threshold)}
 \author{Sof\'ia Celi \and Rafael del Pino \and Thomas Espitau \and Guilhem Niot \and Thomas Prest}
-\date{USENIX Security 2026 — integrated into luxfi/threshold as \texttt{protocols/mldsa}}
+\date{USENIX Security 2026 — integrated into lux.network/threshold as \texttt{protocols/mldsa}}
 
 \begin{document}
 \maketitle
@@ -15,7 +15,7 @@
 \begin{abstract}
 This document records the reference for the Threshold ML-DSA paper
 (Celi, del Pino, Espitau, Niot, Prest, USENIX Security 2026) as integrated
-into \texttt{github.com/luxfi/threshold}. The implementation lives in
+into \texttt{lux.network/threshold}. The implementation lives in
 \texttt{protocols/mldsa/} and provides the first practical threshold
 signature scheme fully compatible with NIST FIPS 204 (ML-DSA).
 
@@ -93,9 +93,9 @@ security follows via complexity leveraging with at most 5 bits of loss.
 
 \section{Integration Scope}
 
-The luxfi/threshold package \texttt{protocols/mldsa} implements the scheme
+The lux.network/threshold package \texttt{protocols/mldsa} implements the scheme
 on top of \texttt{cloudflare/circl/sign/mldsa} and reuses
-\texttt{luxfi/lattice} primitives already present in this tree:
+\texttt{lux.network/lattice} primitives already present in this tree:
 
 \begin{itemize}
   \item \texttt{protocols/mldsa/params.go} — parameter sets for
@@ -122,6 +122,6 @@ Artifact: \texttt{doi.org/10.5281/zenodo.17963721}.
 
 Reference implementation builds on CIRCL
 (\texttt{github.com/cloudflare/circl}) and Lattigo
-(\texttt{github.com/tuneinsight/lattigo}, mirrored as \texttt{github.com/luxfi/lattice}).
+(\texttt{github.com/tuneinsight/lattigo}, mirrored as \texttt{lux.network/lattice}).
 
 \end{document}

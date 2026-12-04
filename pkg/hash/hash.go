@@ -10,7 +10,7 @@ import (
 	"math/big"
 	"reflect"
 
-	"github.com/luxfi/threshold/internal/params"
+	"lux.network/threshold/internal/params"
 	"github.com/zeebo/blake3"
 )
 

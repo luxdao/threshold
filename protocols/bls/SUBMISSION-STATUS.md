@@ -13,8 +13,8 @@
 | C | Implementation only; no submission scaffold. | Past state. |
 
 Compare to siblings:
-- `luxfi/pulsar` — Tier A (full submission package, mechanized refinement against FIPS 204).
-- `luxfi/corona` — Tier B (submission package, honest no-proof disclosure).
+- `lux.network/pulsar` — Tier A (full submission package, mechanized refinement against FIPS 204).
+- `lux.network/corona` — Tier B (submission package, honest no-proof disclosure).
 - `protocols/bls` (this) — Tier B (submission package, honest no-proof + no-DKG disclosure).
 - `protocols/frost` — Tier B.
 - `protocols/cmp` — Tier B.
@@ -93,7 +93,7 @@ KATs and producing a self-contained tarball.
 
 ### §3.6 Constant-time audit
 
-**Status**: NOT PERFORMED at threshold layer (single-party `luxfi/
+**Status**: NOT PERFORMED at threshold layer (single-party `lux.network/
 crypto/bls` inherits its CT story from the cloudflare/circl
 backend).
 
@@ -138,7 +138,7 @@ requires the next step to be useful.
 
 > The Go reference implementation in `bls.go` faithfully implements
 > Shamir-Lagrange threshold BLS over BLS12-381 per Boldyreva 2003,
-> using `luxfi/crypto/bls` (built on `cloudflare/circl`) as the
+> using `lux.network/crypto/bls` (built on `cloudflare/circl`) as the
 > single-party BLS base primitive. Under the trusted-dealer keygen
 > currently shipped, aggregated signatures from any honest `t`-of-`n`
 > quorum are byte-equal to single-party BLS signatures on the

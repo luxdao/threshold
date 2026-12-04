@@ -4,12 +4,12 @@ import (
 	"errors"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/arith"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	zknth "github.com/luxfi/threshold/pkg/zk/nth"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/arith"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	zknth "lux.network/threshold/pkg/zk/nth"
 )
 
 var _ round.Round = (*abort1)(nil)

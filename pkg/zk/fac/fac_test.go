@@ -4,9 +4,9 @@ import (
 	"testing"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/pool"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

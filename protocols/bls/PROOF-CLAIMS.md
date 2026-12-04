@@ -14,7 +14,7 @@ The strongest precise statement supported by the current `bls.go`:
 > partial signatures over the same message `m` under the
 > verification-share assignment from a single `TrustedDealer.
 > GenerateShares` run — is byte-equal to the single-party
-> `bls.Sign(s_master, m)` signature under `luxfi/crypto/bls`, where
+> `bls.Sign(s_master, m)` signature under `lux.network/crypto/bls`, where
 > `s_master = f(0)` is the master secret used by the dealer.
 
 **Formal-statement status**: stated in prose, validated by
@@ -30,10 +30,10 @@ revision. See §3 below.
 |---|---|---|
 | Implementation matches Boldyreva 2003 §3 | ✓ by code review | `bls.go` |
 | Implementation matches Shamir-Lagrange algebra over `F_r` | ✓ by code review | `bls.go:65 AggregateSignatures` + `pkg/math/polynomial` |
-| Aggregated output byte-verifies under `luxfi/crypto/bls.Verify` | ✓ by unit test | `bls_test.go` |
+| Aggregated output byte-verifies under `lux.network/crypto/bls.Verify` | ✓ by unit test | `bls_test.go` |
 | Per-share verification (`g_1^{s_i}` consistent with `σ_i = H(m)^{s_i}`) | ✓ by implementation | `Config.VerifyPartialSignature` |
 | Trusted-dealer keygen sound (master secret == `f(0)` matches `groupPK == g_1^{f(0)}`) | ✓ by implementation | `TrustedDealer.GenerateShares` |
-| Compatibility with `luxfi/crypto/bls` single-party verifier | ✓ by inspection (same signature group, same encoding) | `bls.go:114-117` |
+| Compatibility with `lux.network/crypto/bls` single-party verifier | ✓ by inspection (same signature group, same encoding) | `bls.go:114-117` |
 
 ## §3 What is NOT proved (HONEST)
 
@@ -52,7 +52,7 @@ NIST-validated primitive. Mechanizing the threshold layer against
 an academic paper (Boldyreva 2003) is a multi-month research project
 with no anchored target.
 
-Compare to Pulsar (`luxfi/pulsar`), which can refine against
+Compare to Pulsar (`lux.network/pulsar`), which can refine against
 FIPS 204 — that's why Pulsar has 13/13 EasyCrypt files compiling
 clean and this package has zero.
 
@@ -62,7 +62,7 @@ combine reduces to:
 - Shamir 1979 + Lagrange interpolation textbook identity.
 - The Go reference implementation code review against those.
 - Unit-test cross-validation: every produced aggregate verifies
-  under `luxfi/crypto/bls.Verify` (the same verifier any external
+  under `lux.network/crypto/bls.Verify` (the same verifier any external
   consumer would use).
 
 ### §3.2 NOT proved: distributed key generation soundness
@@ -88,7 +88,7 @@ The defensible classical-security claim:
 > `co-CDH` hardness assumption over BLS12-381 in the random-oracle
 > model on the IETF `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_`
 > hash-to-curve, exactly as the single-party BLS in
-> `luxfi/crypto/bls` is.
+> `lux.network/crypto/bls` is.
 
 **NOT defensible**:
 > Threshold-BLS in this package is post-quantum secure.
@@ -111,7 +111,7 @@ This is `SUBMISSION-STATUS.md` §3.2.
 
 ### §3.5 NOT proved: constant-time at threshold layer
 
-The single-party `luxfi/crypto/bls` inherits its CT story from
+The single-party `lux.network/crypto/bls` inherits its CT story from
 `cloudflare/circl`. The threshold layer adds:
 
 - Lagrange-coefficient computation in `F_r`.
@@ -174,7 +174,7 @@ Boldyreva 2003 §3 threshold-BLS construction
   + Shamir-Lagrange algebra over F_r
   + Lux profile (party-ID encoding, polynomial convention)
        conforms to (by inspection against IETF draft + Lux LP-4110)
-Single-party BLS in luxfi/crypto/bls
+Single-party BLS in lux.network/crypto/bls
   (which itself is implemented on top of cloudflare/circl)
 ```
 
@@ -194,7 +194,7 @@ test**, NOT machine-checked.
    `SPEC.md` (curve / ciphersuite) and §4 (sharing scheme).
 8. **Run** a manual KAT cross-check: generate a threshold signature
    under a fixed master secret + party set, verify byte-equality
-   against `luxfi/crypto/bls.Sign(master_secret, m)`. (CI enforcement
+   against `lux.network/crypto/bls.Sign(master_secret, m)`. (CI enforcement
    is a Tier-A gate.)
 
 ## §6 The honest one-paragraph version

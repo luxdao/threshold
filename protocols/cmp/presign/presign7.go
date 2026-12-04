@@ -3,14 +3,14 @@ package presign
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	zkelog "github.com/luxfi/threshold/pkg/zk/elog"
-	zklog "github.com/luxfi/threshold/pkg/zk/log"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	zkelog "lux.network/threshold/pkg/zk/elog"
+	zklog "lux.network/threshold/pkg/zk/log"
 )
 
 var _ round.Round = (*presign7)(nil)

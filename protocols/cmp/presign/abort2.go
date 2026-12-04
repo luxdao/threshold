@@ -3,10 +3,10 @@ package presign
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	zklog "github.com/luxfi/threshold/pkg/zk/log"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	zklog "lux.network/threshold/pkg/zk/log"
 )
 
 var _ round.Round = (*abort2)(nil)

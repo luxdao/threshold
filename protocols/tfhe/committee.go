@@ -11,7 +11,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/luxfi/fhe"
+	"lux.network/fhe"
 )
 
 // maxBytes caps a ciphertext on the wire, bounding the allocation

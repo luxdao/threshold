@@ -13,16 +13,16 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/sha3"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/pkg/quorum"
-	"github.com/luxfi/threshold/protocols/cmp"
-	"github.com/luxfi/threshold/protocols/frost"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/quorum"
+	"lux.network/threshold/protocols/cmp"
+	"lux.network/threshold/protocols/frost"
 )
 
 // policy is the custody policy under test: three of five shareholders must

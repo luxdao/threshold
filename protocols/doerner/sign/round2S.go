@@ -3,8 +3,8 @@ package sign
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/ecdsa"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/ecdsa"
 )
 
 // round2S is the final round of the signature protocol.

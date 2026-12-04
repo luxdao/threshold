@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/internal/params"
+	"lux.network/threshold/internal/params"
 )
 
 // RID represents a byte slice of whose size equals the security parameter.

@@ -9,12 +9,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	zmq "github.com/luxfi/zmq/v4"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	zmq "lux.network/zmq/v4"
 )
 
-// ZMQNetwork provides message passing for protocol testing using luxfi/zmq/v4
+// ZMQNetwork provides message passing for protocol testing using lux.network/zmq/v4
 type ZMQNetwork struct {
 	mu          sync.RWMutex
 	parties     []party.ID
@@ -25,7 +25,7 @@ type ZMQNetwork struct {
 	wg          sync.WaitGroup
 }
 
-// NewZMQNetwork creates a test network using luxfi/zmq/v4
+// NewZMQNetwork creates a test network using lux.network/zmq/v4
 func NewZMQNetwork(parties []party.ID) (*ZMQNetwork, error) {
 	ctx, cancel := context.WithCancel(context.Background())
 

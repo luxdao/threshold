@@ -7,16 +7,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
-	cmpconfig "github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
+	cmpconfig "lux.network/threshold/protocols/cmp/config"
 )
 
-// cggmp21Scheme wires luxfi/threshold/protocols/cmp (the CGGMP21 fork
+// cggmp21Scheme wires lux.network/threshold/protocols/cmp (the CGGMP21 fork
 // the threshold repo ships — see protocols/cmp/CLAUDE.md) into the
 // dispatcher's scheme surface.
 //

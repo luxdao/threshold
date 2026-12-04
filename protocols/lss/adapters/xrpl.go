@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/ripemd160" //nolint:staticcheck // XRPL spec mandates RIPEMD-160
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // XRPLHashPrefix defines XRPL transaction hash prefixes

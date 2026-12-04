@@ -10,7 +10,7 @@
 // Lifecycle orchestration (Generation tracking, RollbackManager,
 // GenerationSnapshot history, Bootstrap Dealer / Signature Coordinator
 // roles, live-resharing orchestration) lives in
-// github.com/luxfi/threshold/protocols/lss — the universal Lux dynamic
+// lux.network/threshold/protocols/lss — the universal Lux dynamic
 // threshold lifecycle framework, paper-backed by Seesahai 2025.
 //
 // The LSS-Pulsar adapter at threshold/protocols/lss/lss_pulsar.go wires
@@ -59,7 +59,7 @@
 //
 // # Relation to protocols/corona
 //
-// protocols/corona/ wraps the upstream github.com/luxfi/corona
+// protocols/corona/ wraps the upstream lux.network/corona
 // (academic POC). It inherits two known issues:
 //
 //   - DKG path uses Feldman commits without MLWE noise — recoverable
@@ -70,7 +70,7 @@
 //
 // protocols/pulsar/ supersedes protocols/corona/ with:
 //
-//   - Corrected lattice kernel from github.com/luxfi/pulsar.
+//   - Corrected lattice kernel from lux.network/pulsar.
 //   - Pedersen DKG over R_q (research path, dkg2/) for Reanchor.
 //   - Trusted-setup once per key era, then Verifiable Secret Resharing
 //     for every subsequent epoch — preserves GroupKey, no trusted
@@ -83,11 +83,11 @@
 //
 // # Layer separation
 //
-//	github.com/luxfi/pulsar (math kernel)
+//	lux.network/pulsar (math kernel)
 //	  ├── primitives, sign, threshold, reshare, dkg2, keyera
 //	  └── single-process API; deterministic; KAT-replayable
 //
-//	github.com/luxfi/threshold/protocols/corona (this package)
+//	lux.network/threshold/protocols/corona (this package)
 //	  ├── round-based wrappers using internal/round/Session
 //	  ├── party.ID, pool.Pool conventions
 //	  └── distributed protocol entrypoints (StartFunc)
@@ -173,8 +173,8 @@
 //
 // # See also
 //
-//	github.com/luxfi/pulsar              — math kernel
-//	github.com/luxfi/corona/DESIGN.md    — design source of truth
+//	lux.network/pulsar              — math kernel
+//	lux.network/corona/DESIGN.md    — design source of truth
 //	luxcpp/crypto/pulsar/                — byte-equal C++ port
 //	protocols/quasar/                    — Quasar consensus orchestration
 //	protocols/lss/reshare/               — round-based ECDSA reshare reference

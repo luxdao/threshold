@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/internal/params"
+	"lux.network/threshold/internal/params"
 )
 
 type (

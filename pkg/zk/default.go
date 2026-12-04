@@ -2,8 +2,8 @@ package zk
 
 import (
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/pedersen"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/pedersen"
 )
 
 var (

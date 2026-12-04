@@ -6,8 +6,8 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -399,7 +399,7 @@ func TestCardanoAdapter(t *testing.T) {
 // TestCoronaAdapter (research preview only) lives in corona_test.go
 // behind -tags=researchpreview, mirroring the LSS-side adapter gate.
 // Production builds: route post-quantum threshold through
-// luxfi/threshold/protocols/corona → luxfi/corona instead. See the
+// lux.network/threshold/protocols/corona → lux.network/corona instead. See the
 // disclosure block at the top of adapters/corona.go.
 
 // TestChainRequirements verifies chain-specific requirements

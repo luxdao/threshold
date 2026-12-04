@@ -170,7 +170,7 @@ func TestPulsarRoundTrip(t *testing.T) {
 // stateless verify, plus forgery rejection on a tampered message.
 //
 // Cannot t.Parallel: corona kernel mutates sign.K / sign.Threshold
-// globals on every GenerateKeys call (luxfi/corona threshold/threshold.go:
+// globals on every GenerateKeys call (lux.network/corona threshold/threshold.go:
 // 123-124). Sibling agents own pulsar/; we accept the kernel-side
 // limitation rather than refactor underneath them.
 func TestCoronaRoundTrip(t *testing.T) {

@@ -26,8 +26,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // ErrProof is returned when a proof does not verify. It is deliberately one

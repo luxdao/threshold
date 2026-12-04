@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	sch "github.com/luxfi/threshold/pkg/zk/sch"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/polynomial"
+	sch "lux.network/threshold/pkg/zk/sch"
 )
 
 // This round corresponds with steps 5 of Round 1, 1 of Round 2, Figure 1 in the Frost paper:

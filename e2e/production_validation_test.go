@@ -19,7 +19,7 @@ import (
 	circlmldsa65 "github.com/cloudflare/circl/sign/mldsa/mldsa65"
 	circlslhdsa "github.com/cloudflare/circl/sign/slhdsa"
 
-	coronaKernel "github.com/luxfi/corona/threshold"
+	coronaKernel "lux.network/corona/threshold"
 )
 
 // ---------------------------------------------------------------------
@@ -159,7 +159,7 @@ func runScheme(t *testing.T, rpcURL, scheme string) schemeResult {
 		res.ExternalVerifier = "cloudflare/circl/sign/slhdsa"
 	case "corona":
 		res.Mode = "Corona R-LWE (no FIPS standard)"
-		res.ExternalVerifier = "luxfi/corona/threshold.VerifyBytes (out-of-band)"
+		res.ExternalVerifier = "lux.network/corona/threshold.VerifyBytes (out-of-band)"
 	}
 
 	// Corona kernel requires threshold < participants strictly. The

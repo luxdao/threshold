@@ -54,7 +54,7 @@ Path to closure: `SUBMISSION-STATUS.md §3.7` (multi-month research).
 The threshold layer's constant-time story is asserted by
 construction (no data-dependent branches on secret shares or
 nonces) but not statistically measured. The underlying secp256k1
-primitive (`luxfi/crypto/secp256k1`) has its own CT posture.
+primitive (`lux.network/crypto/secp256k1`) has its own CT posture.
 
 Path to closure: SUBMISSION-STATUS.md §3.7.
 
@@ -89,8 +89,8 @@ UC simulator. Mechanizing the UC argument is part of §3.7.
 
 | Repo | Mechanized refinement | Standard byte-equal | CT analysis | Sign-off |
 |---|---|---|---|---|
-| `luxfi/pulsar` | ✅ EC + Lean + Jasmin | ✅ FIPS 204 | dudect wired | ✅ APPROVED WITH GATES |
-| `luxfi/corona` | ❌ honest gap | ❌ no FIPS anchor | ❌ | ❌ |
+| `lux.network/pulsar` | ✅ EC + Lean + Jasmin | ✅ FIPS 204 | dudect wired | ✅ APPROVED WITH GATES |
+| `lux.network/corona` | ❌ honest gap | ❌ no FIPS anchor | ❌ | ❌ |
 | `protocols/cmp` (this) | ❌ | ✅ secp256k1 ECDSA byte-equal | ❌ | ❌ |
 | `protocols/frost` | ❌ | ✅ ciphersuite verifier | ❌ | ❌ |
 | `protocols/bls` | ❌ | ✅ BLS aggregate verifier | ❌ | ❌ |

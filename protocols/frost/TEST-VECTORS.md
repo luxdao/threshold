@@ -58,7 +58,7 @@ CI failure once `cmd/frost_oracle/` ships.
 ## §5 Cross-runtime byte-equality
 
 Lux maintains a cross-runtime KAT manifest (cf.
-`luxfi/corona/scripts/regen-kats.manifest.sha256`). The
+`lux.network/corona/scripts/regen-kats.manifest.sha256`). The
 manifest enforces byte-equality between the Go implementation and
 any other runtime (C++ port, etc.) when those exist. For FROST, the
 cross-runtime port is roadmap; manifest stands ready.

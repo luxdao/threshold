@@ -42,7 +42,7 @@ equals the encoded H(m)^{f(0)}.
 
 | # | EC axiom | EC file:line | Discharge target |
 |---|---|---|---|
-| 7 | `bls_threshold_dispatches_to_bls` | `BLS_Threshold_N1.ec:213` | `jasmin/threshold/aggregate.jazz` extraction OR pure-Go proof against `luxfi/crypto/bls` |
+| 7 | `bls_threshold_dispatches_to_bls` | `BLS_Threshold_N1.ec:213` | `jasmin/threshold/aggregate.jazz` extraction OR pure-Go proof against `lux.network/crypto/bls` |
 
 ## Refinement-obligation axioms (1) + Spec-level support (1)
 

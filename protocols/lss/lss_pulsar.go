@@ -33,7 +33,7 @@
 // What this adapter must NOT do:
 //
 //   - Reimplement Pulsar VSR math (commits, complaints, transcript).
-//     That lives in github.com/luxfi/corona/reshare and is called via
+//     That lives in lux.network/corona/reshare and is called via
 //     pulsar.KeyEra.Reshare.
 //   - Inherit ECDSA-specific assumptions from LSS-CMP / LSS-FROST
 //     (auxiliary secrets w, q; curve.Point commits; nonce blinding).
@@ -50,13 +50,13 @@ import (
 	"io"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
 
-	"github.com/luxfi/corona/hash"
-	"github.com/luxfi/corona/keyera"
-	"github.com/luxfi/corona/reshare"
-	pulsarThreshold "github.com/luxfi/corona/threshold"
+	"lux.network/corona/hash"
+	"lux.network/corona/keyera"
+	"lux.network/corona/reshare"
+	pulsarThreshold "lux.network/corona/threshold"
 )
 
 // PulsarConfig is the LSS-Pulsar adapter's per-party configuration.

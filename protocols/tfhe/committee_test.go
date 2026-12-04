@@ -15,8 +15,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // noiseSeed fixes the smudging noise of a partial decryption so a run is

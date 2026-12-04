@@ -44,7 +44,7 @@ func HRej(v1, v2 []int32, r, rP uint64, nu uint32) (z1, z2 []int32, err error) {
 func uniformBall(dim int, radius float64) ([]float64, error) {
 	out := make([]float64, dim)
 	// Sample from Gaussian and normalize; scale by U^{1/d} to uniformize in
-	// the ball. Placeholder — real impl uses the ring sampler from luxfi/lattice.
+	// the ball. Placeholder — real impl uses the ring sampler from lux.network/lattice.
 	for i := range out {
 		n, err := rand.Int(rand.Reader, big.NewInt(1<<32))
 		if err != nil {

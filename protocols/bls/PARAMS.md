@@ -1,14 +1,14 @@
 # PARAMS — Threshold BLS (Lux profile) — parameter-set worksheet
 
 > Parameter choices for the threshold-BLS package at
-> `github.com/luxfi/threshold/protocols/bls`.
+> `lux.network/threshold/protocols/bls`.
 
 ## §1 Single parameter set in v0.x
 
 This package ships **one** parameter set (BLS12-381 with the IETF
 G2-signature ciphersuite). The reason there is exactly one set:
 
-- The underlying single-party BLS in `luxfi/crypto/bls` ships
+- The underlying single-party BLS in `lux.network/crypto/bls` ships
   exactly one ciphersuite.
 - The threshold layer does not introduce any new field, group, or
   hash — it reuses the single-party primitive byte-for-byte.
@@ -29,7 +29,7 @@ sub-package.
 | Base-field characteristic `p` | `0x1a0111ea397fe69a4b1ba7b6434bae35`  ... (381 bits) | BLS12-381 base prime |
 | Pairing embedding degree `k` | 12 | BLS12-381 |
 | Hash-to-curve | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` | IETF draft §4.2.2 |
-| Ciphersuite tag | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_` | `luxfi/crypto/bls` Sign |
+| Ciphersuite tag | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_` | `lux.network/crypto/bls` Sign |
 | Random-oracle hash | SHA-256 (per ciphersuite) | FIPS 180-4 |
 
 ### §2.1 Classical security level
@@ -46,8 +46,8 @@ sub-package.
 | Any pairing-based assumption | 0 (BROKEN BY SHOR) | Standard PQ analysis |
 
 BLS is **classically secure only**. PQ replacements are:
-- Pulsar (`luxfi/pulsar`) — Module-LWE threshold, FIPS 204 byte-equal.
-- Corona (`luxfi/corona`) — Ring-LWE threshold, construction-level.
+- Pulsar (`lux.network/pulsar`) — Module-LWE threshold, FIPS 204 byte-equal.
+- Corona (`lux.network/corona`) — Ring-LWE threshold, construction-level.
 
 ## §3 Threshold parameters
 
@@ -141,7 +141,7 @@ Why BLS12-381 G2-signature ciphersuite (not G1-signature)?
   (48 bytes vs 96 bytes) for a larger public key (96 bytes vs
   48 bytes). For consensus-aggregation use cases, signature size
   amortizes, so the G2-signature variant is optimal.
-- `luxfi/crypto/bls` pins the G2-signature ciphersuite. The
+- `lux.network/crypto/bls` pins the G2-signature ciphersuite. The
   threshold layer follows.
 
 ## §7 Parameter-change governance
@@ -166,7 +166,7 @@ This is the **one-way-only forward** rule from the global CLAUDE.md.
 - Boldyreva 2003 — threshold-BLS construction.
 - `~/work/lux/lps/LPs/lp-4110-bls12-381-cryptography-precompile.md`.
 - `~/work/lux/lps/LPs/lp-4700-threshold-mpc-family-umbrella.md`.
-- `luxfi/crypto/bls` — single-party primitive (parameter pin).
+- `lux.network/crypto/bls` — single-party primitive (parameter pin).
 - `cloudflare/circl/ecc/bls12381` — curve backend.
 
 ---

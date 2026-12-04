@@ -1,7 +1,7 @@
 # SPEC — Threshold BLS (BLS12-381) — Lux profile
 
 > **Standalone protocol specification** for the Lux-profile threshold
-> BLS package at `github.com/luxfi/threshold/protocols/bls`.
+> BLS package at `lux.network/threshold/protocols/bls`.
 >
 > The cryptographic construction is the standard Shamir-shared BLS
 > signature of Boldyreva 2003; this document pins the Lux profile
@@ -26,7 +26,7 @@ implemented in `bls.go`. It covers:
 What this spec does **NOT** define:
 
 - Single-party BLS signature / verify / public-key serialization —
-  see `luxfi/crypto/bls` and IETF `draft-irtf-cfrg-bls-signature-05`.
+  see `lux.network/crypto/bls` and IETF `draft-irtf-cfrg-bls-signature-05`.
 - BLS12-381 curve arithmetic — see the `cloudflare/circl` library
   used as the curve backend.
 - Threshold ECDSA (see `protocols/cmp/SPEC.md`).
@@ -40,7 +40,7 @@ What this spec does **NOT** define:
 | `t` | Threshold (minimum quorum size; matches `Config.Threshold`). |
 | `n` | Total parties (matches `Config.TotalParties`). |
 | Sharing polynomial `f` | Degree `t − 1` polynomial over the BLS12-381 scalar field, constant term = master secret. |
-| Group public key `PK` | `g1^s` where `s = f(0)`; bytes follow the BLS-G1 compressed encoding from `luxfi/crypto/bls`. |
+| Group public key `PK` | `g1^s` where `s = f(0)`; bytes follow the BLS-G1 compressed encoding from `lux.network/crypto/bls`. |
 | Per-party secret share `s_i` | `f(party.ID(i))` where `party.ID(i)` is interpreted as a non-zero scalar (see §4.2). |
 | Per-party verification key `VK_i` | `g1^{s_i}`; published alongside the group PK. |
 | Partial signature `σ_i` | Standard BLS signature `H(m)^{s_i}` produced by party `i`. |
@@ -52,13 +52,13 @@ What this spec does **NOT** define:
 | Parameter | Value | Source |
 |---|---|---|
 | Curve | BLS12-381 | `cloudflare/circl/ecc/bls12381` |
-| Public-key group | G1 (48-byte compressed) | `luxfi/crypto/bls.PublicKey` |
-| Signature group | G2 (96-byte compressed) | `luxfi/crypto/bls.Signature` |
+| Public-key group | G1 (48-byte compressed) | `lux.network/crypto/bls.PublicKey` |
+| Signature group | G2 (96-byte compressed) | `lux.network/crypto/bls.Signature` |
 | Pairing | `e: G1 × G2 → GT` | circl pairing |
-| Hash-to-curve | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` | IETF `draft-irtf-cfrg-bls-signature-05` §4.2.2 (ciphersuite `_NUL_` augmentation handled by `luxfi/crypto/bls` `Sign`) |
+| Hash-to-curve | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` | IETF `draft-irtf-cfrg-bls-signature-05` §4.2.2 (ciphersuite `_NUL_` augmentation handled by `lux.network/crypto/bls` `Sign`) |
 | Scalar field `F_r` | `r = 0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001` | BLS12-381 group order |
 
-The ciphersuite identifier is inherited from `luxfi/crypto/bls`; the
+The ciphersuite identifier is inherited from `lux.network/crypto/bls`; the
 threshold layer does **not** introduce a new ciphersuite tag. An
 aggregated threshold signature is byte-indistinguishable from a
 single-party BLS signature under this ciphersuite — that is the
@@ -129,7 +129,7 @@ any standard BLS verifier (FIPS-validated or otherwise).
   sharing + Lagrange-coefficient identity in `F_r`.
 - Implementation correctness: `bls.go:65 AggregateSignatures` matches
   the algebraic statement by code review + KAT cross-validation
-  against `luxfi/crypto/bls.Verify`.
+  against `lux.network/crypto/bls.Verify`.
 
 ### §5.2 Unforgeability
 
@@ -181,7 +181,7 @@ Algorithmic flow:
 func (c *Config) Sign(message []byte) (*SignatureShare, error)
 ```
 
-Runs `c.SecretShare.Sign(message)` — the standard `luxfi/crypto/bls`
+Runs `c.SecretShare.Sign(message)` — the standard `lux.network/crypto/bls`
 single-party signing path. The threshold layer does **not** introduce
 any nonce or hash difference vs single-party signing.
 
@@ -218,7 +218,7 @@ Both delegate to single-party `bls.Verify` on `(VK_i, m, σ_i)` and
 4. **Asynchronous network model** — synchronous assumption only.
 5. **Hash-suite injection** — the BLS hash-to-curve is pinned to
    `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` by the underlying
-   `luxfi/crypto/bls` library; no Lux-side override.
+   `lux.network/crypto/bls` library; no Lux-side override.
 
 ## §8 References
 

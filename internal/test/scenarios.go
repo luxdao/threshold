@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 	"github.com/stretchr/testify/require"
 )
 

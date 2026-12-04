@@ -4,11 +4,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/lss/keygen"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/lss/keygen"
 	"github.com/stretchr/testify/require"
 )
 

@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	log "lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 )
 
 // PhaseHarness provides phase-gated test environment for protocol testing

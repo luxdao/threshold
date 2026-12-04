@@ -36,7 +36,7 @@ import (
 	"sync"
 	"time"
 
-	luxmldsa "github.com/luxfi/crypto/mldsa"
+	luxmldsa "lux.network/crypto/mldsa"
 )
 
 // Alias for readability.

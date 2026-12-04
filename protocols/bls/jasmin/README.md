@@ -38,7 +38,7 @@ jasmin/
 
 ## Single-party BLS — circl integration
 
-`luxfi/crypto/bls` wraps `cloudflare/circl/ecc/bls12381` which is
+`lux.network/crypto/bls` wraps `cloudflare/circl/ecc/bls12381` which is
 documented constant-time. Until libjade or formosa-crypto ships a
 Jasmin port of BLS12-381, the Lux profile inherits CT from circl.
 

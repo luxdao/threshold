@@ -4,8 +4,8 @@ package protocol
 import (
 	"context"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // Context is just an alias for standard context.Context for cleaner call sites
@@ -78,10 +78,10 @@ func Protocol(ctx context.Context) string {
 	return MustSession(ctx).Protocol
 }
 
-// Note: For logging, use the luxfi/log package directly:
-//   import "github.com/luxfi/log"
+// Note: For logging, use the lux.network/log package directly:
+//   import "lux.network/log"
 //   log.Info("event", "session", SessionID(ctx), "self", Self(ctx))
 //
-// For metrics, use the luxfi/metric package directly:
-//   import "github.com/luxfi/metric"
+// For metrics, use the lux.network/metric package directly:
+//   import "lux.network/metric"
 //   metric.Inc("threshold.rounds.completed")

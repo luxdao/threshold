@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	luxmldsa "github.com/luxfi/crypto/mldsa"
-	luxslhdsa "github.com/luxfi/crypto/slhdsa"
-	magnetar "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
-	pulsar "github.com/luxfi/pulsar/pkg/pulsar"
+	luxmldsa "lux.network/crypto/mldsa"
+	luxslhdsa "lux.network/crypto/slhdsa"
+	magnetar "lux.network/magnetar/ref/go/pkg/magnetar"
+	pulsar "lux.network/pulsar/pkg/pulsar"
 )
 
 // sign_ctx_test.go — ZAP-driven Sign_Ctx tests. The prior HTTP+JSON
@@ -17,14 +17,14 @@ import (
 // correctness across the ZAP wire is asserted here.
 
 // precompileCtxMLDSA is the FIPS 204 §5.2 ctx string that the on-chain
-// ML-DSA precompile (luxfi/precompile/mldsa, address 0x012202) binds
+// ML-DSA precompile (lux.network/precompile/mldsa, address 0x012202) binds
 // via pub.VerifySignatureCtx. A signature emitted by pulsar.sign_ctx
 // with this ctx MUST be accepted by the same primitive the precompile
 // calls; a signature with any other (or empty) ctx MUST be rejected.
 var precompileCtxMLDSA = []byte("lux-evm-precompile-mldsa-v1")
 
 // precompileCtxSLHDSA is the corresponding FIPS 205 §10.2 ctx for the
-// SLH-DSA precompile (luxfi/precompile/slhdsa, address 0x012203).
+// SLH-DSA precompile (lux.network/precompile/slhdsa, address 0x012203).
 var precompileCtxSLHDSA = []byte("lux-evm-precompile-slhdsa-v1")
 
 // TestPulsar_Sign_Ctx_MatchesPrecompileVerify drives the full
@@ -34,8 +34,8 @@ var precompileCtxSLHDSA = []byte("lux-evm-precompile-slhdsa-v1")
 //  2. Dispatch pulsar.sign_ctx with ctx = `lux-evm-precompile-mldsa-v1`.
 //  3. Strip the PULG / PULS frames to recover the raw FIPS 204 bytes
 //     the precompile would receive on-chain (calldata is unframed).
-//  4. Call luxfi/crypto/mldsa.PublicKey.VerifySignatureCtx — this is
-//     the EXACT primitive luxfi/precompile/mldsa.Run() calls, so this
+//  4. Call lux.network/crypto/mldsa.PublicKey.VerifySignatureCtx — this is
+//     the EXACT primitive lux.network/precompile/mldsa.Run() calls, so this
 //     surface IS the on-chain precompile minus the calldata-parsing
 //     wrapper.
 //  5. Assert accept on the precompile ctx; reject on the empty ctx
@@ -106,7 +106,7 @@ func TestPulsar_Sign_Ctx_MatchesPrecompileVerify(t *testing.T) {
 
 // TestMagnetar_Sign_Ctx_MatchesPrecompileVerify is the FIPS 205
 // counterpart: magnetar.sign_ctx → MAGS frame → raw FIPS 205 bytes →
-// luxfi/crypto/slhdsa.PublicKey.VerifySignatureCtx (the same primitive
+// lux.network/crypto/slhdsa.PublicKey.VerifySignatureCtx (the same primitive
 // the on-chain SLH-DSA precompile calls).
 //
 // 1-of-1 keeps the test fast — the magnetar v0.5 primary primitive

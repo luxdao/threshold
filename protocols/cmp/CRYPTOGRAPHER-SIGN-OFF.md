@@ -1,4 +1,4 @@
-# Cryptographer sign-off — luxfi/threshold/protocols/cmp (Lux profile)
+# Cryptographer sign-off — lux.network/threshold/protocols/cmp (Lux profile)
 
 > Independent review of the Lux CGGMP21 profile package at
 > `~/work/lux/threshold/protocols/cmp/` at the commit immediately

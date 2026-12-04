@@ -1,7 +1,7 @@
 # SECURITY — Threshold BLS (Lux profile)
 
 > Threat model + responsible-disclosure policy for the threshold-BLS
-> package at `github.com/luxfi/threshold/protocols/bls`.
+> package at `lux.network/threshold/protocols/bls`.
 
 ## §1 Reporting vulnerabilities
 
@@ -33,7 +33,7 @@ research-level findings requiring spec consultation).
   field.
 - **Constant-time violations** in threshold-layer paths that touch a
   secret share or a Lagrange-coefficient computation. (Single-party
-  BLS CT is `luxfi/crypto/bls`'s problem; this scope covers the
+  BLS CT is `lux.network/crypto/bls`'s problem; this scope covers the
   delta the threshold layer adds.)
 - **Spec ambiguity** that leads to an exploitable verifier behaviour
   or non-byte-equal output across implementations.
@@ -54,7 +54,7 @@ research-level findings requiring spec consultation).
 
 ### §2.3 What is NOT in-scope
 
-- **Single-party BLS bugs** in `luxfi/crypto/bls` or upstream
+- **Single-party BLS bugs** in `lux.network/crypto/bls` or upstream
   `cloudflare/circl` — file there.
 - **DKG soundness** — current implementation uses a trusted dealer;
   there is no DKG to attack. (Once Pedersen-DKG over `F_r` lands
@@ -78,8 +78,8 @@ Threshold-BLS inherits the following from upstream:
 |---|---|---|
 | `co-CDH` hardness over BLS12-381 | Boneh-Lynn-Shacham 2001 | Classical-secure only |
 | Random-oracle modeling of hash-to-curve | IETF `draft-irtf-cfrg-bls-signature-05` §4.2.2 | Standard ROM assumption |
-| Subgroup-check enforcement on G1 and G2 inputs | `cloudflare/circl` BLS12-381 | Must be enforced by `luxfi/crypto/bls` |
-| Correct ciphersuite tag | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` | Pinned by `luxfi/crypto/bls.Sign`; threshold layer does not override |
+| Subgroup-check enforcement on G1 and G2 inputs | `cloudflare/circl` BLS12-381 | Must be enforced by `lux.network/crypto/bls` |
+| Correct ciphersuite tag | `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_` | Pinned by `lux.network/crypto/bls.Sign`; threshold layer does not override |
 | Constant-time scalar-mul on G2 | `cloudflare/circl` | Inherited; threshold layer relies on it |
 
 If any of the above is found to be violated upstream, the threshold-
@@ -141,7 +141,7 @@ dispatcher) should verify every partial signature before invoking
 
 Threshold-BLS maintainers will request CVEs for any in-scope
 vulnerability prior to public disclosure. CVE numbers are embedded
-in the `luxfi/threshold` release-tag commit message.
+in the `lux.network/threshold` release-tag commit message.
 
 ## §6 Coordinated disclosure with siblings
 
@@ -151,7 +151,7 @@ protocols (e.g., a flaw in the shared `pkg/math/polynomial` or
 `pkg/party` surface) will be disclosed across all affected
 packages simultaneously.
 
-PQ siblings (`luxfi/pulsar`, `luxfi/corona`) have separate
+PQ siblings (`lux.network/pulsar`, `lux.network/corona`) have separate
 mailing lists; cross-family findings (e.g., a hybrid-construction
 binding flaw) are coordinated bilaterally.
 
@@ -160,7 +160,7 @@ binding flaw) are coordinated bilaterally.
 - Boldyreva 2003 — threshold-BLS security argument.
 - Boneh-Lynn-Shacham 2001 — BLS single-party security.
 - IETF `draft-irtf-cfrg-bls-signature-05` — ciphersuite + verifier.
-- `luxfi/crypto/bls` — single-party primitive.
+- `lux.network/crypto/bls` — single-party primitive.
 - `SPEC.md` — protocol surface.
 - `PROOF-CLAIMS.md` §3 — what is NOT proved.
 - `SUBMISSION-STATUS.md` §3 — Tier-A gates.

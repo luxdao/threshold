@@ -12,10 +12,10 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/party"
 )
 
 // StartFunc creates the first round of a protocol

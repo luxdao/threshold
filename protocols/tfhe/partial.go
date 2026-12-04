@@ -15,10 +15,10 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/core/rlwe"
-	"github.com/luxfi/lattice/v7/ring"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/core/rlwe"
+	"lux.network/lattice/v7/ring"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // delta returns Δ = total! as a big.Int.
@@ -342,7 +342,7 @@ func lagrange(indices []int) ([]*big.Int, bool) {
 	return out, true
 }
 
-// bit decodes luxfi/fhe's encoding: true at Q/8, false at 7Q/8, so
+// bit decodes lux.network/fhe's encoding: true at Q/8, false at 7Q/8, so
 // coefficient 0 of the INTT decodes true in [0, Q/2).
 func bit(pt *rlwe.Plaintext, params rlwe.Parameters) bool {
 	ringQ := params.RingQ().AtLevel(0)

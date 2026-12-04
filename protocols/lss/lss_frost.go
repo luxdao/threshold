@@ -23,7 +23,7 @@
 //     existing tests; it does not enforce on-wire protocol correctness.
 //
 // The replacement is the Lens curve-threshold kernel (LP-103,
-// github.com/luxfi/lens) plus an LSS-Lens adapter mirroring
+// lux.network/lens) plus an LSS-Lens adapter mirroring
 // lss_pulsar.go: Lens owns curve math (Pedersen commits, FROST 2-round
 // signing, curve resharing); the adapter wires Generation tracking,
 // Rollback, snapshot persistence, and dealer/coordinator role
@@ -34,12 +34,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/protocols/frost/keygen"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/protocols/frost/keygen"
+	"lux.network/threshold/protocols/lss/config"
 )
 
 // FROSTConfig wraps the FROST keygen config for LSS compatibility

@@ -14,7 +14,7 @@ The Lux profile uses **secp256k1 exclusively**:
 | Transcript-binding tag | `lux-cmp-secp256k1-v1` |
 | Signature size | 70-72 bytes (DER-encoded) |
 | Single-party verifier | RFC 6979 / SEC1 ECDSA verification |
-| LP | [LP-4720](https://github.com/luxfi/LPs/blob/main/LPs/lp-4720-cggmp21-threshold-ecdsa-precompile.md) |
+| LP | [LP-4720](https://github.com/luxdao/LPs/blob/main/LPs/lp-4720-cggmp21-threshold-ecdsa-precompile.md) |
 
 ## §2 Paillier parameters
 

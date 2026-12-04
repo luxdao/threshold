@@ -3,8 +3,8 @@ package doerner
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
 	"github.com/stretchr/testify/assert"
 )
 

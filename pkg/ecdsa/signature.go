@@ -3,7 +3,7 @@ package ecdsa
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 type Signature struct {
@@ -39,7 +39,7 @@ func (sig Signature) Verify(X curve.Point, hash []byte) bool {
 //
 // It enforces EIP-2 low-S: an S above secp256k1n/2 is negated and the
 // recovery parity flipped, so the output is always canonical and accepted by
-// luxfi/geth (go-ethereum) ecrecover. A high-S signature is otherwise
+// lux.network/geth (go-ethereum) ecrecover. A high-S signature is otherwise
 // rejected as "invalid sender". V is the recovery id (0 or 1), derived from
 // the compressed-R Y-parity byte.
 //

@@ -7,7 +7,7 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // LagrangeAtZeroBigInt returns p(0) where p is the polynomial of minimal

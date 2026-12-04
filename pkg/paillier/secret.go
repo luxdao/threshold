@@ -6,11 +6,11 @@ import (
 	"fmt"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/math/arith"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/pedersen"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/math/arith"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/pedersen"
+	"lux.network/threshold/pkg/pool"
 )
 
 var (

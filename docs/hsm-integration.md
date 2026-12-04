@@ -1,11 +1,11 @@
 # HSM Integration Guide
 
-This document explains **what "HSM compatible" means** for `luxfi/threshold`,
+This document explains **what "HSM compatible" means** for `lux.network/threshold`,
 and gives concrete integration walkthroughs for the four HSMs / KMS
 services we see most often in production deployments: AWS CloudHSM,
 Azure Key Vault, GCP Cloud HSM, and Zymbit SCM.
 
-It is the substantive response to [#4](https://github.com/luxfi/threshold/issues/4) and is cross-linked from
+It is the substantive response to [#4](https://github.com/luxdao/threshold/issues/4) and is cross-linked from
 [`docs/audit.md`](./audit.md) § Deployment Considerations.
 
 ---
@@ -47,7 +47,7 @@ not offered by current hardware.
 
 We recommend callers define a small interface that any HSM implementation
 can satisfy, and pass that interface at the edges of their custody code.
-This is the same pattern used by `luxfi/mpc`, and we restate it here so
+This is the same pattern used by `lux.network/mpc`, and we restate it here so
 integrators can adopt it without reading another repo:
 
 ```go
@@ -67,7 +67,7 @@ type ShareStore interface {
 
     // Get returns the previously stored share, decrypted in process
     // memory. The caller is responsible for zeroizing the returned
-    // slice after use (pkg/mpc/secret.go in luxfi/mpc has helpers).
+    // slice after use (pkg/mpc/secret.go in lux.network/mpc has helpers).
     Get(ctx context.Context, orgID, walletID, partyID string) ([]byte, error)
 
     // Rotate re-encrypts the stored share under a new KMS key version.
@@ -89,7 +89,7 @@ treats a share as opaque bytes and the adapter wraps a specific HSM.
 ### Prereqs
 
 - An active CloudHSM cluster in a VPC reachable from the pods / VMs
-  running your `luxfi/threshold` process.
+  running your `lux.network/threshold` process.
 - The CloudHSM client (`cloudhsm-cli` or the PKCS#11 library) installed
   on each node. AWS publishes packages for Amazon Linux and Ubuntu.
 - IAM permissions: `cloudhsm:DescribeClusters`, `cloudhsm:DescribeHsm`
@@ -511,7 +511,7 @@ model demands it.
 ## Further Reading
 
 - [`docs/audit.md`](./audit.md) — threat model and deployment considerations.
-- [`luxfi/mpc`](https://github.com/luxfi/mpc) — a production-ready MPC node that implements a `pkg/hsm` abstraction following the adapter pattern described here.
+- [`lux.network/mpc`](https://github.com/luxdao/mpc) — a production-ready MPC node that implements a `pkg/hsm` abstraction following the adapter pattern described here.
 - AWS: [CloudHSM](https://docs.aws.amazon.com/cloudhsm/latest/userguide/) / [KMS encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html).
 - Azure: [Managed HSM](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview) / [Key operations](https://learn.microsoft.com/en-us/azure/key-vault/keys/about-keys).
 - GCP: [Cloud HSM](https://cloud.google.com/kms/docs/hsm) / [Protection levels](https://cloud.google.com/kms/docs/algorithms).

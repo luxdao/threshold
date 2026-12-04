@@ -2,11 +2,11 @@
 
 # Threshold Signatures - Universal Multi-Chain Implementation
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/threshold&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/threshold&ref=main&action=edit)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/threshold&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/threshold&ref=main&action=edit)
 
 > Lux is not merely adding post-quantum signatures to a chain; it defines a hybrid finality architecture for DAG-native consensus, with protocol-agnostic threshold lifecycle, post-quantum threshold sealing, and cross-chain propagation of Horizon finality.
 
-See [LP-105 §Claims and evidence](https://github.com/luxfi/lps/blob/main/LP-105-lux-stack-lexicon.md#claims-and-evidence) for the canonical claims/evidence table and the ten architectural commitments — single source of truth.
+See [LP-105 §Claims and evidence](https://github.com/luxdao/lps/blob/main/LP-105-lux-stack-lexicon.md#claims-and-evidence) for the canonical claims/evidence table and the ten architectural commitments — single source of truth.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go Version](https://img.shields.io/badge/Go-1.24.5-blue.svg)](https://go.dev)
@@ -65,14 +65,14 @@ Cosmos, Polkadot, Lux, BSC, NEAR, Aptos, Sui, Tezos, Algorand, Stellar, Hedera, 
 
 ### Installation
 ```bash
-go get github.com/luxfi/threshold@v1.1.11
+go get lux.network/threshold@v1.1.11
 ```
 
 ### Basic Usage
 ```go
 import (
-    "github.com/luxfi/threshold/protocols/cmp"
-    "github.com/luxfi/threshold/protocols/unified/adapters"
+    "lux.network/threshold/protocols/cmp"
+    "lux.network/threshold/protocols/unified/adapters"
 )
 
 // Generate threshold keys

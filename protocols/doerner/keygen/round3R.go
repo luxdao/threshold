@@ -1,8 +1,8 @@
 package keygen
 
 import (
-	"github.com/luxfi/threshold/internal/ot"
-	"github.com/luxfi/threshold/internal/round"
+	"lux.network/threshold/internal/ot"
+	"lux.network/threshold/internal/round"
 )
 
 // message3R is the message sent by the Receiver at the start of the third round.

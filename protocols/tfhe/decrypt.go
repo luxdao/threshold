@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // ErrQuorum reports fewer usable contributions than the threshold.

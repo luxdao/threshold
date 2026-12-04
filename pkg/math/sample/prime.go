@@ -8,8 +8,8 @@ import (
 	"sync"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/pool"
 )
 
 // primes generates an array containing all the odd prime numbers < below.

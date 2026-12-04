@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	decredecdsa "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 func NewSignature(x curve.Scalar, hash []byte, k curve.Scalar) *Signature {
@@ -29,8 +29,8 @@ func NewSignature(x curve.Scalar, hash []byte, k curve.Scalar) *Signature {
 
 // recoverCompressed recovers the compressed secp256k1 public key from a
 // 65-byte Ethereum-format signature (R‖S‖V, V in {0,1}) over hash, via the
-// decred secp256k1 library — the same recovery routine luxfi/mpc uses and the
-// cryptographic operation luxfi/evm's ecrecover performs on a tx signature.
+// decred secp256k1 library — the same recovery routine lux.network/mpc uses and the
+// cryptographic operation lux.network/evm's ecrecover performs on a tx signature.
 // A wrong recovery id or a non-canonical S makes this resolve to the wrong
 // key (or fail) — exactly how the EVM would reject the emitted signature.
 func recoverCompressed(t *testing.T, hash, eth []byte) []byte {
@@ -48,7 +48,7 @@ func recoverCompressed(t *testing.T, hash, eth []byte) []byte {
 	return pub.SerializeCompressed()
 }
 
-// SigEthereum must emit a signature luxfi/evm accepts: EIP-2 low-S, a correct
+// SigEthereum must emit a signature lux.network/evm accepts: EIP-2 low-S, a correct
 // recovery id, and a signer public key that ecrecover resolves back to. This
 // is the property the KMS /sign path was violating (raw high-S, no v). 256
 // random signatures exercise both the low-S and high-S branches (~half of

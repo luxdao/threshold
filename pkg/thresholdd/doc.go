@@ -1,5 +1,5 @@
 // Package thresholdd is the ZAP-native dispatcher that exposes every
-// luxfi/threshold protocol (cggmp21, frost, pulsar, corona, magnetar,
+// lux.network/threshold protocol (cggmp21, frost, pulsar, corona, magnetar,
 // doerner) on a single byte-passthrough transport.
 //
 // One wire, one transport: the historical HTTP+JSON+hex path was
@@ -11,7 +11,7 @@
 //
 //   - The standalone thresholdd binary (cmd/thresholdd/main.go) used
 //     for development and CI; and
-//   - luxfi/mpc's production daemon mpcd, which embeds the dispatcher
+//   - lux.network/mpc's production daemon mpcd, which embeds the dispatcher
 //     as a sub-listener so a single MPC process owns every threshold
 //     scheme it speaks.
 //
@@ -39,7 +39,7 @@
 // via sign_ctx satisfy the on-chain EVM precompile's domain-
 // separation contract (`lux-evm-precompile-mldsa-v1` /
 // `lux-evm-precompile-slhdsa-v1`) — verifiable by passing the same
-// ctx to luxfi/precompile/{mldsa,slhdsa}.VerifySignatureCtx, or by
+// ctx to lux.network/precompile/{mldsa,slhdsa}.VerifySignatureCtx, or by
 // any FIPS-204/205 verifier with ctx-binding support.
 //
 // Decomplecting note: this package contains zero ROUTING policy.
@@ -62,7 +62,7 @@
 //	Strict-PQ profile semantics:
 //
 //	  - Strict-PQ profile (ProfileID 0x01 or 0x03 in
-//	    luxfi/consensus/config terms): NO reconstruct-style or
+//	    lux.network/consensus/config terms): NO reconstruct-style or
 //	    single-party dealer shortcut ctx-bound signature ANYWHERE on
 //	    the dispatcher. Sign_Ctx refuses with a ZAP ErrorResponse
 //	    carrying strictPQ=true (callers branch via
@@ -78,9 +78,9 @@
 //
 //	Chain-profile lookup is supplied by the embedder via the
 //	ChainProfileResolver interface (no upward dep on
-//	luxfi/consensus/config). The standalone thresholdd CLI
+//	lux.network/consensus/config). The standalone thresholdd CLI
 //	leaves the resolver unwired (gate fails open — dev tooling);
-//	luxfi/mpc / luxfi/node wire an adapter that calls
+//	lux.network/mpc / lux.network/node wire an adapter that calls
 //	config.ProfileByID under the hood.
 //
 //	When sister-agent's pulsar v0.4 / magnetar aggregate-cert

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/taproot"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/taproot"
 )
 
 // This corresponds with step 7 of Figure 3 in the Frost paper:

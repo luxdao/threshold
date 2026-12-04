@@ -9,11 +9,11 @@
 // emit corona_kat.h consumed by corona_kat_test.cpp.
 //
 // Why a re-implementation rather than the network-protocol Go reference at
-// github.com/luxfi/corona (which wraps Lattigo with a different ring
+// lux.network/corona (which wraps Lattigo with a different ring
 // Q = 0x1000000004A01 / N = 256)? The C++ body is deliberately scoped as a
 // single-process oracle with luxcpp's own NTT prime — see corona.hpp lines
 // 31-39. The two Go paths cover different surfaces:
-//   - github.com/luxfi/corona covers the 2-round network protocol.
+//   - lux.network/corona covers the 2-round network protocol.
 //   - This file covers the C++ single-process algebraic shape.
 //
 // Both are first-party algebraic primitives, neither wraps the other.

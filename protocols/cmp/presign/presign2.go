@@ -4,17 +4,17 @@ import (
 	"errors"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/elgamal"
-	"github.com/luxfi/threshold/internal/mta"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	zkaffg "github.com/luxfi/threshold/pkg/zk/affg"
-	zkaffp "github.com/luxfi/threshold/pkg/zk/affp"
-	zkencelg "github.com/luxfi/threshold/pkg/zk/encelg"
+	"lux.network/threshold/internal/elgamal"
+	"lux.network/threshold/internal/mta"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	zkaffg "lux.network/threshold/pkg/zk/affg"
+	zkaffp "lux.network/threshold/pkg/zk/affp"
+	zkencelg "lux.network/threshold/pkg/zk/encelg"
 )
 
 var _ round.Round = (*presign2)(nil)

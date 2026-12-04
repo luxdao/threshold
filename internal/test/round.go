@@ -7,8 +7,8 @@ import (
 	"sync"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/party"
 	"golang.org/x/sync/errgroup"
 )
 

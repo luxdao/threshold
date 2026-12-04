@@ -8,12 +8,12 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss"
-	"github.com/luxfi/threshold/protocols/lss/config"
-	"github.com/luxfi/threshold/protocols/lss/dealer"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss"
+	"lux.network/threshold/protocols/lss/config"
+	"lux.network/threshold/protocols/lss/dealer"
 )
 
 // FuzzReshareMessage tests reshare message parsing

@@ -27,7 +27,7 @@ import (
 	"errors"
 	"fmt"
 
-	zap "github.com/luxfi/zap"
+	zap "lux.network/zap"
 )
 
 // Procedure names — canonical strings hashed by

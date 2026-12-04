@@ -7,7 +7,7 @@ import (
 	"math/big"
 	"sort"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // MLDSAThresholdAdapter implements true t-of-n threshold ML-DSA using Shamir LSS

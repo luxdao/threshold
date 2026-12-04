@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

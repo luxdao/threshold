@@ -9,7 +9,7 @@ import (
 
 	circlmldsa65 "github.com/cloudflare/circl/sign/mldsa/mldsa65"
 	circlslhdsa "github.com/cloudflare/circl/sign/slhdsa"
-	coronaThreshold "github.com/luxfi/corona/threshold"
+	coronaThreshold "lux.network/corona/threshold"
 )
 
 // TestProductionValidation_WireCapture is the byte-identity capture

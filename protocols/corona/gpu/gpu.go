@@ -1,9 +1,9 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package gpu re-exports github.com/luxfi/corona/gpu through the
+// Package gpu re-exports lux.network/corona/gpu through the
 // threshold/protocols/corona alias surface. Downstream consumers
-// (luxfi/consensus) target this import path so the consensus engine
+// (lux.network/consensus) target this import path so the consensus engine
 // does not depend directly on the corona module.
 //
 // The corona/gpu package owns ALL build-tag plumbing for the lattice
@@ -13,7 +13,7 @@
 package gpu
 
 import (
-	"github.com/luxfi/corona/gpu"
+	"lux.network/corona/gpu"
 )
 
 // UseAccelerator opts every subsequent corona threshold signer into

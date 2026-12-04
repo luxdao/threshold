@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/config"
 )
 
 // RollbackManager manages configuration history and rollback operations

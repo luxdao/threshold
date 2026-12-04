@@ -1,9 +1,9 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package sign re-exports parameters from github.com/luxfi/corona/sign
+// Package sign re-exports parameters from lux.network/corona/sign
 // through the threshold/protocols/corona alias surface. Downstream
-// consumers (luxfi/consensus) target this import path so the consensus
+// consumers (lux.network/consensus) target this import path so the consensus
 // engine does not depend directly on the corona module.
 //
 // Only the public ring parameter Q is re-exported here. The full sign
@@ -12,7 +12,7 @@
 package sign
 
 import (
-	"github.com/luxfi/corona/sign"
+	"lux.network/corona/sign"
 )
 
 // Q is the 48-bit NTT-friendly prime that defines the Corona signing

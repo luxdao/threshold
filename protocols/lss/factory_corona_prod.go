@@ -7,13 +7,13 @@ package lss
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/protocols/lss/adapters"
 )
 
 // createCoronaAdapter is the production tag-split helper. It refuses to
 // build a CoronaAdapter on the LSS path and points callers at the real
-// post-quantum threshold primitive at luxfi/threshold/protocols/corona
-// (which itself wraps luxfi/corona — Ring-LWE with Pedersen-DKG,
+// post-quantum threshold primitive at lux.network/threshold/protocols/corona
+// (which itself wraps lux.network/corona — Ring-LWE with Pedersen-DKG,
 // canonical wire codec, dudect-validated CT hot paths).
 //
 // The LSS-side adapter (protocols/lss/adapters/corona.go) is paper-grade
@@ -29,8 +29,8 @@ func createCoronaAdapter() (adapters.SignerAdapter, error) {
 	return nil, errors.New(
 		"lss: production builds refuse to instantiate the LSS Corona adapter " +
 			"— route post-quantum threshold signing through " +
-			"luxfi/threshold/protocols/corona (which wraps the production " +
-			"luxfi/corona Ring-LWE primitive). The LSS-side adapter at " +
+			"lux.network/threshold/protocols/corona (which wraps the production " +
+			"lux.network/corona Ring-LWE primitive). The LSS-side adapter at " +
 			"protocols/lss/adapters/corona.go is research-preview only and " +
 			"lives behind -tags=researchpreview. See the file header for the " +
 			"trust-model disclosure.",

@@ -3,10 +3,10 @@ package zkelog
 import (
 	"crypto/rand"
 
-	"github.com/luxfi/threshold/internal/elgamal"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/internal/elgamal"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 type Public struct {

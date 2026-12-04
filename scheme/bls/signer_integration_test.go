@@ -3,19 +3,19 @@
 
 package bls_test
 
-// Integration test for luxfi/crypto/signer's threshold-signing feature
-// backed by the BLS Scheme. It lives HERE (not in luxfi/crypto) because it
+// Integration test for lux.network/crypto/signer's threshold-signing feature
+// backed by the BLS Scheme. It lives HERE (not in lux.network/crypto) because it
 // needs a concrete threshold scheme: importing crypto/signer from
-// luxfi/threshold is the allowed dependency direction (threshold -> crypto),
+// lux.network/threshold is the allowed dependency direction (threshold -> crypto),
 // whereas the reverse would create a crypto <-> threshold module cycle.
 
 import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/crypto/signer"
-	"github.com/luxfi/crypto/threshold"
-	bls "github.com/luxfi/threshold/scheme/bls" // BLS Scheme (init registers it) + RunDKG
+	"lux.network/crypto/signer"
+	"lux.network/crypto/threshold"
+	bls "lux.network/threshold/scheme/bls" // BLS Scheme (init registers it) + RunDKG
 )
 
 func TestSignerWithThresholdBLS(t *testing.T) {

@@ -10,10 +10,10 @@ import (
 	"fmt"
 	"sync"
 
-	magnetar "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
+	magnetar "lux.network/magnetar/ref/go/pkg/magnetar"
 )
 
-// magnetarScheme wires luxfi/magnetar (FIPS 205 SLH-DSA, hash-based
+// magnetarScheme wires lux.network/magnetar (FIPS 205 SLH-DSA, hash-based
 // post-quantum signature) into the dispatcher's scheme surface.
 //
 // Wire-format contract (closed 2026-05-31): magnetar now publishes
@@ -54,8 +54,8 @@ import (
 //     MAGG bytes are the authority.
 //
 // TEE-attested institutional custody (the strict-PQ master-seed
-// reconstruction path) is the OPTIONAL luxfi/tee extension
-// (github.com/luxfi/tee/slhdsa-tee). This dispatcher carries no
+// reconstruction path) is the OPTIONAL lux.network/tee extension
+// (lux.network/tee/slhdsa-tee). This dispatcher carries no
 // dependency on it; the strict-PQ chain-profile gate it enforces is
 // the canonical resolver gate in profile.go (RefuseUnderStrictPQ),
 // applied once at Sign_Ctx_Profile.
@@ -230,7 +230,7 @@ func (s *magnetarScheme) Sign(p signParams) (signResult, error) {
 // that satisfy the on-chain EVM precompile's domain-separation
 // contract:
 //
-//	`lux-evm-precompile-slhdsa-v1`   → luxfi/precompile/slhdsa
+//	`lux-evm-precompile-slhdsa-v1`   → lux.network/precompile/slhdsa
 //	(pub.VerifySignatureCtx(msg, sig, ctx))
 //
 // Wire bytes: MAGS-framed (Signature.MarshalBinary) — byte-identical

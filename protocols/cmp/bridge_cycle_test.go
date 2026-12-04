@@ -6,7 +6,7 @@ package cmp_test
 // bridge_cycle_test.go — end-to-end proof of the native B/M-chain bridge seam.
 //
 // This test proves the ONE cycle the universal on-chain bridge turns on, using
-// the SAME luxfi/threshold primitive that both native VMs consume:
+// the SAME lux.network/threshold primitive that both native VMs consume:
 //
 //	user → B.lock(source) → M.attest(threshold-sig) → B.mint(dest)
 //
@@ -36,13 +36,13 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
 	"github.com/stretchr/testify/require"
 )
 

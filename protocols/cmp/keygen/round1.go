@@ -4,15 +4,15 @@ import (
 	"crypto/rand"
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	zksch "github.com/luxfi/threshold/pkg/zk/sch"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	zksch "lux.network/threshold/pkg/zk/sch"
 )
 
 var _ round.Round = (*round1)(nil)

@@ -5,7 +5,7 @@
 // analogue of Pulsar (lattice).
 //
 // Status: SHIPPING. The Lens kernel is implemented at
-// github.com/luxfi/lens and the LSS adapter at
+// lux.network/lens and the LSS adapter at
 // threshold/protocols/lss/lss_lens.go. This package will hold the
 // round-based wire wrapper when needed; for now, callers go directly
 // through the LSS-Lens adapter (DynamicReshareLens).
@@ -42,8 +42,8 @@
 //
 // # Layer separation
 //
-//	github.com/luxfi/lens                  (math kernel — SHIPPING)
-//	github.com/luxfi/threshold/
+//	lux.network/lens                  (math kernel — SHIPPING)
+//	lux.network/threshold/
 //	  protocols/lens (this package)        (round-based wrapper — placeholder)
 //	  protocols/lss/lss_lens.go            (LSS adapter — SHIPPING)
 //	  protocols/frost/                     (upstream FROST primitives;
@@ -84,7 +84,7 @@
 //  9. Rollback restores previous generation snapshot.
 //  10. Activation cert format covers the chain-side circuit-breaker.
 //
-// Plus Lens-specific tests in github.com/luxfi/lens/{primitives, sign,
+// Plus Lens-specific tests in lux.network/lens/{primitives, sign,
 // reshare, dkg, keyera}/_test.go cover:
 //
 //   - RFC 9591-compatible FROST signing path on every shipped curve.

@@ -4,11 +4,11 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/luxfi/threshold/internal/bip32"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/taproot"
+	"lux.network/threshold/internal/bip32"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/taproot"
 )
 
 // Config contains all the information produced after key generation, from the perspective

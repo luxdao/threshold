@@ -2,7 +2,7 @@
 
 > KAT format specification + upstream-vector cross-references for
 > the threshold-BLS package at
-> `github.com/luxfi/threshold/protocols/bls`.
+> `lux.network/threshold/protocols/bls`.
 
 ## §1 Status
 
@@ -11,7 +11,7 @@
 | KAT generator (`cmd/bls_oracle/`) | NOT PRESENT — Tier-A gate (see `SUBMISSION-STATUS.md` §3.2) |
 | Cross-runtime byte-equality CI gate | NOT PRESENT |
 | Unit-test KATs | Embedded in `bls_test.go` (small fixtures, not externally-published) |
-| Upstream single-party BLS KATs | Reused via `luxfi/crypto/bls` test suite |
+| Upstream single-party BLS KATs | Reused via `lux.network/crypto/bls` test suite |
 
 This document specifies what the KAT format **will look like** when
 the generator lands, and pins the upstream-vector sources for the
@@ -34,7 +34,7 @@ ciphersuite `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_`. They cover:
 - Hash-to-curve outputs for a sequence of fixed inputs.
 - Sign / Verify / Aggregate / FastAggregateVerify pairs.
 
-**Cross-validation**: `luxfi/crypto/bls`'s test suite consumes these
+**Cross-validation**: `lux.network/crypto/bls`'s test suite consumes these
 vectors. Any threshold-BLS aggregate that fails to byte-match a
 single-party BLS signature on the same master + message will
 manifest as a failure when the same `(PK, m, σ)` is run through
@@ -152,7 +152,7 @@ Externalising them is the Tier-A gate in `SUBMISSION-STATUS.md`
 - IETF `draft-irtf-cfrg-bls-signature-05` Appendix A — single-party
   BLS KATs.
 - IRTF CFRG BLS test-vector repository.
-- `luxfi/crypto/bls` test suite — already consumes the upstream
+- `lux.network/crypto/bls` test suite — already consumes the upstream
   vectors.
 - Boldyreva 2003 — threshold-BLS construction (no vectors in the
   paper itself; the construction's correctness statement implies

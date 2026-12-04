@@ -42,8 +42,8 @@ construction; Lux adds:
 - LSS dynamic-resharing wrapper (`lss/lss_cmp.go`)
 
 Compare to siblings:
-- `luxfi/pulsar` — Tier A (FIPS 204 mechanized refinement)
-- `luxfi/corona` — Tier B (no FIPS anchor, honest no-proof)
+- `lux.network/pulsar` — Tier A (FIPS 204 mechanized refinement)
+- `lux.network/corona` — Tier B (no FIPS anchor, honest no-proof)
 - `protocols/cmp` (this) — Tier B (CCS '21 paper is construction, Lux profile gap)
 - `protocols/frost` — Tier B
 - `protocols/bls` — Tier B
@@ -52,20 +52,20 @@ Compare to siblings:
 
 | Dep | Role |
 |---|---|
-| `luxfi/crypto/secp256k1` | underlying secp256k1 + ECDSA primitive |
-| `luxfi/threshold/pkg/paillier` | Paillier encryption (used for MtA conversion) |
-| `luxfi/threshold/pkg/pedersen` | Pedersen commitments |
-| `luxfi/threshold/pkg/zk/*` | zero-knowledge subprotocols (affp, affg, dec, enc, fac, log, logstar, mod, mul, mulstar, nth, prm, sch, elog, encelg) |
-| `luxfi/threshold/internal/round` | round-state machine |
-| `luxfi/threshold/internal/party` | party-id ordering |
-| `luxfi/threshold/internal/mta` | multiplicative-to-additive conversion |
-| `luxfi/threshold/internal/ot` | oblivious transfer (Doerner variant) |
+| `lux.network/crypto/secp256k1` | underlying secp256k1 + ECDSA primitive |
+| `lux.network/threshold/pkg/paillier` | Paillier encryption (used for MtA conversion) |
+| `lux.network/threshold/pkg/pedersen` | Pedersen commitments |
+| `lux.network/threshold/pkg/zk/*` | zero-knowledge subprotocols (affp, affg, dec, enc, fac, log, logstar, mod, mul, mulstar, nth, prm, sch, elog, encelg) |
+| `lux.network/threshold/internal/round` | round-state machine |
+| `lux.network/threshold/internal/party` | party-id ordering |
+| `lux.network/threshold/internal/mta` | multiplicative-to-additive conversion |
+| `lux.network/threshold/internal/ot` | oblivious transfer (Doerner variant) |
 
 ## Consumed by
 
-- `luxfi/threshold/protocols/lss/lss_cmp.go` — LSS-CMP adapter (dynamic resharing)
-- `luxfi/mpc/` — production custody service for ECDSA chains
-- `luxfi/threshold/cmd/threshold-cli/` — CLI
+- `lux.network/threshold/protocols/lss/lss_cmp.go` — LSS-CMP adapter (dynamic resharing)
+- `lux.network/mpc/` — production custody service for ECDSA chains
+- `lux.network/threshold/cmd/threshold-cli/` — CLI
 
 ## Why CGGMP21 and not GG18 / GG20
 
@@ -86,6 +86,6 @@ Gennaro-Goldfeder (GG18, GG20). Lux deploys CGGMP21 because:
 - `TEST-VECTORS.md` — KAT format + paper reference vectors
 - `SECURITY.md` — threat model
 - `PARAMS.md` — secp256k1-specific parameters
-- [LP-4720](https://github.com/luxfi/LPs/blob/main/LPs/lp-4720-cggmp21-threshold-ecdsa-precompile.md) — CGGMP21 precompile spec
-- [LP-4730](https://github.com/luxfi/LPs/blob/main/LPs/lp-4730-dynamic-signer-rotation-with-lss-protocol.md) — LSS dynamic resharing
-- [LP-4700](https://github.com/luxfi/LPs/blob/main/LPs/lp-4700-threshold-mpc-family-umbrella.md) — threshold MPC umbrella
+- [LP-4720](https://github.com/luxdao/LPs/blob/main/LPs/lp-4720-cggmp21-threshold-ecdsa-precompile.md) — CGGMP21 precompile spec
+- [LP-4730](https://github.com/luxdao/LPs/blob/main/LPs/lp-4730-dynamic-signer-rotation-with-lss-protocol.md) — LSS dynamic resharing
+- [LP-4700](https://github.com/luxdao/LPs/blob/main/LPs/lp-4700-threshold-mpc-family-umbrella.md) — threshold MPC umbrella

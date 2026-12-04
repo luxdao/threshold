@@ -4,8 +4,8 @@ package adapters
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // coerceScalar returns a scalar on the target curve. If src is nil, a fresh

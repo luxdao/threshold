@@ -5,8 +5,8 @@
 //
 // This file builds ONLY under -tags=researchpreview. Production builds
 // must NOT compile it; LSS production callers that need post-quantum
-// threshold signatures must route through luxfi/threshold/protocols/corona
-// → luxfi/corona (Ring-LWE production primitive with Pedersen-DKG,
+// threshold signatures must route through lux.network/threshold/protocols/corona
+// → lux.network/corona (Ring-LWE production primitive with Pedersen-DKG,
 // canonical wire codec, dudect-validated CT hot paths).
 //
 // What this file IS:
@@ -27,24 +27,24 @@
 //
 // What this file IS NOT:
 //
-//   - A wrapper for luxfi/corona. The naming collision is unfortunate;
-//     "Corona" in luxfi/threshold/protocols/lss/* names a CHAIN (Lux's
+//   - A wrapper for lux.network/corona. The naming collision is unfortunate;
+//     "Corona" in lux.network/threshold/protocols/lss/* names a CHAIN (Lux's
 //     PQ test chain) for the LSS adapter directory, NOT the actual
-//     Corona Ring-LWE primitive at luxfi/corona/threshold.
+//     Corona Ring-LWE primitive at lux.network/corona/threshold.
 //
 //   - Constant-time.
 //
 //   - Secure under any standard cryptographic assumption.
 //
 // History: this adapter was written as a paper-grade demonstrator for
-// the LSS multi-chain adapter pattern before the luxfi/corona primitive
+// the LSS multi-chain adapter pattern before the lux.network/corona primitive
 // shipped. The pulsar/corona audit (2026-05-31) flagged the name
 // collision as a HIGH-severity production-routing risk: a caller
 // invoking `lss.NewLSS(lss.Corona, ...)` would get this toy adapter,
 // not the real primitive. The build-tag gate removes the file from
 // production builds entirely; production callers get the rejecting
 // `createCoronaAdapter` in factory_corona_prod.go which points them at
-// luxfi/threshold/protocols/corona.
+// lux.network/threshold/protocols/corona.
 package adapters
 
 import (
@@ -54,7 +54,7 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // CoronaAdapter implements post-quantum threshold signatures using lattice-based cryptography

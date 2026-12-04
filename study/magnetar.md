@@ -57,8 +57,8 @@ is domain-separated by chain / session / epoch.
   verifier side of Magnetar; used by QuasarCert's `MLDSARollup`
   verifier path to amortise N per-validator-sig verifies into one
   dispatch.
-  - `luxfi/crypto v1.19.2` — `slhdsa.VerifyBatch` (CPU) + `VerifyBatchGPU`
-  - `luxfi/accel v1.1.0` — `LatticeOps.SLHDSAVerifyBatch` dispatch
+  - `lux.network/crypto v1.19.2` — `slhdsa.VerifyBatch` (CPU) + `VerifyBatchGPU`
+  - `lux.network/accel v1.1.0` — `LatticeOps.SLHDSAVerifyBatch` dispatch
     (umbrella PQ-batch interface; the method is hash-based)
   - `luxcpp/accel v0.1.1` — Metal / CUDA / WGSL kernels
 - **Batch soundness**: every triple in an accepted batch is individually

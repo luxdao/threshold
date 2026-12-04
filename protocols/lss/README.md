@@ -65,7 +65,7 @@ The implementation follows the paper's architecture with these components:
 
 ### Key Generation
 ```go
-import "github.com/luxfi/threshold/protocols/lss"
+import "lux.network/threshold/protocols/lss"
 
 // Generate initial threshold keys
 configs := lss.Keygen(curve.Secp256k1{}, partyID, partyIDs, threshold, pool)

@@ -1,4 +1,4 @@
-// Command thresholdd exposes all luxfi/threshold protocols
+// Command thresholdd exposes all lux.network/threshold protocols
 // (cggmp21, frost, pulsar, corona, magnetar, doerner) over a
 // single process-local ZAP byte-passthrough endpoint.
 //
@@ -18,7 +18,7 @@
 //	                -> { OK }
 //
 // The dispatcher itself lives in pkg/thresholdd so the same server is
-// embedded by luxfi/mpc's production daemon (mpcd): one wire, one
+// embedded by lux.network/mpc's production daemon (mpcd): one wire, one
 // implementation, two startup paths.
 //
 // Bind defaults to 127.0.0.1:7301 — this is process-local IPC.
@@ -36,7 +36,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 func main() {
@@ -47,7 +47,7 @@ func main() {
 	// the operator-typo attack: a stray `--listen 0.0.0.0:7301` would
 	// otherwise expose the dispatcher cluster-wide. Override knob is
 	// THRESHOLDD_ALLOW_REMOTE=1 (mirrors the MPC_THRESHOLD_ALLOW_REMOTE
-	// knob in luxfi/mpc's mpcd).
+	// knob in lux.network/mpc's mpcd).
 	if !isLoopbackBind(*listen) && os.Getenv("THRESHOLDD_ALLOW_REMOTE") != "1" {
 		log.Fatalf(
 			"thresholdd: refusing non-loopback bind %q without "+

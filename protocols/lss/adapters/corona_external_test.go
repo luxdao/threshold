@@ -5,10 +5,10 @@
 // External (adapters_test package) tests for the LSS-side toy Corona
 // adapter. Build with -tags=researchpreview only — the adapter itself
 // ships under the same gate. Production builds: route post-quantum
-// threshold through luxfi/threshold/protocols/corona.
+// threshold through lux.network/threshold/protocols/corona.
 //
 // The "Corona" naming in the LSS path is a chain-identifier collision
-// with the real luxfi/corona primitive; this file's tests assert the
+// with the real lux.network/corona primitive; this file's tests assert the
 // shape of the LSS-side toy, NOT cryptographic soundness. See the
 // disclosure block in corona.go for the trust-model statement.
 package adapters_test
@@ -17,9 +17,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/adapters"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

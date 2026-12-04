@@ -3,11 +3,11 @@ package reshare_test
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/protocols/lss/config"
-	"github.com/luxfi/threshold/protocols/lss/reshare"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/protocols/lss/config"
+	"lux.network/threshold/protocols/lss/reshare"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

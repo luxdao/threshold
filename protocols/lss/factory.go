@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/protocols/lss/adapters"
 )
 
 // Chain represents a supported blockchain
@@ -351,7 +351,7 @@ func createAdapter(chain Chain, info *ChainInfo) (adapters.SignerAdapter, error)
 		// indirection: under researchpreview it returns the LSS adapter
 		// for paper-grade demonstrators; under production builds it
 		// refuses with a routing-correction error pointing callers at
-		// luxfi/threshold/protocols/corona → luxfi/corona (production
+		// lux.network/threshold/protocols/corona → lux.network/corona (production
 		// Ring-LWE primitive).
 		if chain == Corona {
 			return createCoronaAdapter()

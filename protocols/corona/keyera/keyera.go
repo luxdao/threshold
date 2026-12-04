@@ -1,9 +1,9 @@
 // Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
 // See the file LICENSE for licensing terms.
 
-// Package keyera re-exports github.com/luxfi/corona/keyera through the
+// Package keyera re-exports lux.network/corona/keyera through the
 // threshold/protocols/corona alias surface. Downstream consumers
-// (luxfi/consensus) target this import path so the consensus engine
+// (lux.network/consensus) target this import path so the consensus engine
 // does not depend directly on the corona module.
 //
 // The re-exports are type aliases and thin function forwards; no
@@ -14,7 +14,7 @@ package keyera
 import (
 	"io"
 
-	"github.com/luxfi/corona/keyera"
+	"lux.network/corona/keyera"
 )
 
 // Identifier types for the Corona key-era lifecycle. CoronaKeyEraID
