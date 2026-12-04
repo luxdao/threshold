@@ -1,173 +1,324 @@
-// Copyright (C) 2025-2026, Lux Industries Inc. All rights reserved.
+// UNSAFE: This implementation is NOT a real threshold scheme.
+//   - Every party stores the full master key (tfhe.go ~line 374: UnderlyingKey: masterSK)
+//   - PartialDecrypt returns an HMAC tag, not a partial decryption
+//   - CombineShares ignores partials and runs single-party decryption
+//
+// DO NOT USE in production. Refused security review by Red 2026-04-28.
+//
+// Real threshold FHE requires:
+//  1. Shamir-split master secret key (each party gets a SHARE, not the full key)
+//  2. PartialDecrypt produces a partial decryption (lattice noise + share contribution)
+//  3. CombineShares Lagrange-interpolates partials to recover the cleartext
+//
+// Migration path: route through luxfi/lattice threshold protocol primitives
+// (which DO implement real Shamir share generation + partial-decrypt + combine).
+// See lps/LP-137-TFHE-REAL-THRESHOLD-SPEC.md.
+//
+// Test opt-in: set ALLOW_FAKE_TFHE_FOR_TESTING_ONLY=1 to bypass the
+// fail-loud panics at every entry point. Production must crash if reached.
+//
+// Committee surface for the threshold-FHE policy gate.
+//
+// This file defines the narrow "committee API" used by per-node policy
+// gates (e.g. luxfi/mpc/pkg/policy/fhe_threshold_decryptor) to:
+//
+//  1. Wrap an opaque encrypted policy verdict (FHECiphertext)
+//  2. Issue a partial-decrypt request to each committee peer
+//  3. Aggregate ≥t valid shares into the recovered plaintext
+//
+// The on-the-wire shape is the same regardless of the underlying FHE
+// scheme — luxfi/threshold/protocols/tfhe is the single canonical home
+// for these types so call sites do not invent parallel definitions.
+//
+// Combine path: there is one and only one combine routine — the lattice
+// combine implemented by Protocol.CombineShares (see tfhe.go). When a
+// Protocol is wired into ShareAggregator, the aggregator authenticates
+// each FHEThresholdShare at the committee boundary (MAC + session +
+// ciphertext-id + dedup) and dispatches the deduplicated share set
+// directly to Protocol.CombineShares — no parallel aggregator, no
+// HMAC-derived recovery mask, no XOR-shaped recovery. When no Protocol
+// is wired (the policy-1-bit-verdict envelope path used by FChain
+// policy gates), the aggregator certifies that ≥t parties witnessed the
+// same ciphertext and returns the verdict envelope unchanged; the
+// embedded plaintext is the 1-bit verdict produced by the FHE policy
+// circuit.
+//
+// Copyright (c) 2024-2026 Lux Industries Inc.
 // SPDX-License-Identifier: BSD-3-Clause
-
-// What a committee member persists, and the one wire form of a ciphertext.
 
 package tfhe
 
 import (
+	"context"
+	"crypto/hmac"
 	"crypto/sha256"
-	"encoding/binary"
-	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/luxfi/fhe"
+	"github.com/luxfi/threshold/pkg/party"
 )
 
-// maxBytes caps a ciphertext on the wire, bounding the allocation
-// fhe.BitCiphertext.UnmarshalBinary makes from its own length prefixes.
-const maxBytes = 32 << 20
-
-// maxBits caps the declared bit width, matching the widest fhe.FheUintType.
-const maxBits = 256
-
-// digestTag domain-separates the ciphertext digest.
-const digestTag = "LUX/THRESHOLD/TFHE/CIPHERTEXT/v1"
-
-// Member is one committee member's persisted state: the collective public key
-// everybody encrypts under, and this member's single share. Share is secret
-// material; there is no field for a whole key, so a Member cannot decrypt on
-// its own.
-type Member struct {
-	// Params is the FHE parameter set, so a stored Member is self-describing.
-	Params fhe.ParametersLiteral `json:"params"`
-
-	// Threshold is how many partial decryptions recover a plaintext.
-	Threshold int `json:"threshold"`
-
-	// Total is the committee size at generation time.
-	Total int `json:"total"`
-
-	// Key is the collective LWE public key, fhe.PublicKey.MarshalBinary.
-	Key []byte `json:"key"`
-
-	// Share is this member's Shamir share of the collective secret. Its Index
-	// is the member's 1-based committee position.
-	Share Share `json:"share"`
+// FHECiphertext is the opaque ciphertext wrapper exchanged between the
+// policy verifier and the committee. Bytes carries the encrypted policy
+// verdict; ID is a deterministic content hash used for replay-detection
+// and as part of the per-share session binding.
+type FHECiphertext struct {
+	ID    [32]byte
+	Bytes []byte
 }
 
-// Parameters resolves the stored literal into usable FHE parameters.
-func (m *Member) Parameters() (fhe.Parameters, error) {
-	return fhe.NewParametersFromLiteral(m.Params)
+// NewFHECiphertext wraps raw ciphertext bytes and computes the ID.
+func NewFHECiphertext(b []byte) FHECiphertext {
+	return FHECiphertext{
+		ID:    sha256.Sum256(b),
+		Bytes: append([]byte(nil), b...),
+	}
 }
 
-// Collective decodes the stored collective public key.
-func (m *Member) Collective() (*fhe.PublicKey, error) {
-	pk := new(fhe.PublicKey)
-	if err := pk.UnmarshalBinary(m.Key); err != nil {
-		return nil, fmt.Errorf("tfhe: collective public key: %w", err)
-	}
-	return pk, nil
+// KeyShare is one party's symmetric verification key. The committee
+// self-checks each FHEThresholdShare's MAC against the corresponding
+// KeyShare before counting it toward the quorum.
+type KeyShare struct {
+	PartyID uint32
+	Bytes   []byte
 }
 
-// Validate rejects a stored Member whose share disagrees with its parameter
-// set or committee size. It runs on every load.
-func (m *Member) Validate() error {
-	if m.Threshold < 1 || m.Threshold > m.Total {
-		return fmt.Errorf("tfhe: threshold %d out of range for committee of %d", m.Threshold, m.Total)
-	}
-	if m.Share.Index < 1 || m.Share.Index > m.Total {
-		return fmt.Errorf("tfhe: share index %d out of range [1,%d]", m.Share.Index, m.Total)
-	}
-	if m.Share.Total != m.Total {
-		return fmt.Errorf("tfhe: share committee size %d disagrees with %d", m.Share.Total, m.Total)
-	}
-	params, err := m.Parameters()
-	if err != nil {
-		return fmt.Errorf("tfhe: parameters: %w", err)
-	}
-	if q := params.QLWE(); m.Share.Q != q {
-		return fmt.Errorf("tfhe: share modulus %d disagrees with parameter set %d", m.Share.Q, q)
-	}
-	if n := params.ParamsLWE().RingQ().N(); len(m.Share.Coeffs) != n {
-		return fmt.Errorf("tfhe: share length %d disagrees with ring degree %d", len(m.Share.Coeffs), n)
-	}
-	if len(m.Key) == 0 {
-		return fmt.Errorf("tfhe: no collective public key")
-	}
-	return nil
+// FHEThresholdShare is one party's partial-decrypt response. Partial
+// carries the per-party partial-decryption bytes consumed by
+// Protocol.CombineShares when a lattice combine is wired in. MAC binds
+// (PartyID, SessionID, CiphertextID, Partial) under the party's
+// KeyShare so a malicious peer cannot impersonate a different party or
+// rebind a fresh share to a different ciphertext / session.
+type FHEThresholdShare struct {
+	PartyID      uint32
+	SessionID    [32]byte
+	CiphertextID [32]byte
+	Partial      []byte
+	MAC          [32]byte
 }
 
-// Marshal encodes a Member for a key store.
-func Marshal(m *Member) ([]byte, error) { return json.Marshal(m) }
+// Status is the terminal state of an aggregate round.
+type Status string
 
-// Unmarshal decodes and validates a stored Member.
-func Unmarshal(b []byte) (*Member, error) {
-	m := new(Member)
-	if err := json.Unmarshal(b, m); err != nil {
-		return nil, fmt.Errorf("tfhe: decode member: %w", err)
-	}
-	if err := m.Validate(); err != nil {
-		return nil, err
-	}
-	return m, nil
+const (
+	StatusOK                 Status = "ok"
+	StatusBadShare           Status = "bad_share"
+	StatusInsufficientQuorum Status = "insufficient_quorum"
+	StatusCiphertextMismatch Status = "ciphertext_mismatch"
+)
+
+// AggregateResult reports the terminal status of an aggregate round.
+type AggregateResult struct {
+	Status     Status
+	ShareCount int
 }
 
-// Encrypt encrypts value under the collective public key and returns the wire
-// form. No secret key is involved.
-func Encrypt(params fhe.Parameters, pub *fhe.PublicKey, value uint64, t fhe.FheUintType) ([]byte, error) {
-	if pub == nil || pub.PKLWE == nil {
-		return nil, fmt.Errorf("tfhe: nil collective public key")
-	}
-	ct, err := fhe.NewBitwisePublicEncryptor(params, pub).EncryptUint64(value, t)
-	if err != nil {
-		return nil, fmt.Errorf("tfhe: encrypt: %w", err)
-	}
-	return ct.MarshalBinary()
+// ShareAggregateService is the committee aggregator interface. The
+// production implementation is *ShareAggregator. Tests may swap in a
+// stub that bypasses MAC verification.
+type ShareAggregateService interface {
+	Aggregate(
+		ctx context.Context,
+		ct FHECiphertext,
+		shares []FHEThresholdShare,
+		threshold uint32,
+		sessionID [32]byte,
+	) (AggregateResult, []byte, error)
 }
 
-// Parse decodes a ciphertext, bounding input size and declared width
-// before allocating from either.
-func Parse(b []byte) (*fhe.BitCiphertext, error) {
-	if len(b) < 5 {
-		return nil, fmt.Errorf("tfhe: ciphertext is %d bytes", len(b))
+// ShareAggregator authenticates committee shares at the wire boundary
+// and dispatches the combine step.
+//
+// PartyKeys: when set, MACs are verified against each party's KeyShare.
+// When nil, MAC verification is skipped — used during cross-committee
+// bootstrap before CDS noise proofs ship; production self-checks always
+// populate PartyKeys.
+//
+// Protocol: when set, after wire authentication passes the deduplicated
+// share set is dispatched to Protocol.CombineShares (the canonical
+// lattice combine — see tfhe.go). When nil, the aggregator returns the
+// ciphertext envelope unchanged: this is the FChain policy-verdict path
+// where the embedded plaintext is the 1-bit verdict produced by the
+// policy circuit and the committee's only job is to ratify that ≥t
+// parties saw the same ciphertext.
+type ShareAggregator struct {
+	PartyKeys map[uint32]KeyShare
+	Protocol  *Protocol
+}
+
+// NewShareAggregator returns a ready-to-use aggregator with no party
+// keys configured (callers populate PartyKeys before Aggregate).
+func NewShareAggregator() *ShareAggregator {
+	return &ShareAggregator{}
+}
+
+// ErrShareCount is returned when fewer than threshold shares are passed
+// in. Distinct from the StatusInsufficientQuorum returned in the result
+// so callers can distinguish "no shares to aggregate" from "shares all
+// failed verification".
+var ErrShareCount = errors.New("tfhe: share count below threshold")
+
+// Aggregate verifies each share's MAC (when PartyKeys is set), confirms
+// each share's CiphertextID matches the request, ensures unique
+// PartyIDs, and on success either dispatches to Protocol.CombineShares
+// (when Protocol is set) or returns the verdict envelope (Protocol nil).
+func (a *ShareAggregator) Aggregate(
+	ctx context.Context,
+	ct FHECiphertext,
+	shares []FHEThresholdShare,
+	threshold uint32,
+	sessionID [32]byte,
+) (AggregateResult, []byte, error) {
+	if uint32(len(shares)) < threshold {
+		return AggregateResult{Status: StatusInsufficientQuorum, ShareCount: len(shares)}, nil, ErrShareCount
 	}
-	if len(b) > maxBytes {
-		return nil, fmt.Errorf("tfhe: ciphertext %d bytes exceeds %d", len(b), maxBytes)
+
+	seen := make(map[uint32]struct{}, threshold)
+	deduped := make([]FHEThresholdShare, 0, len(shares))
+	for _, s := range shares {
+		if s.CiphertextID != ct.ID {
+			return AggregateResult{Status: StatusCiphertextMismatch, ShareCount: len(deduped)}, nil, fmt.Errorf("tfhe: share from party %d for ciphertext %x, expected %x", s.PartyID, s.CiphertextID, ct.ID)
+		}
+		if s.SessionID != sessionID {
+			return AggregateResult{Status: StatusBadShare, ShareCount: len(deduped)}, nil, fmt.Errorf("tfhe: share from party %d carries wrong sessionID", s.PartyID)
+		}
+		if _, dup := seen[s.PartyID]; dup {
+			continue
+		}
+		if a.PartyKeys != nil {
+			key, ok := a.PartyKeys[s.PartyID]
+			if !ok {
+				return AggregateResult{Status: StatusBadShare, ShareCount: len(deduped)}, nil, fmt.Errorf("tfhe: no key registered for party %d", s.PartyID)
+			}
+			if !verifyShareMAC(key, s) {
+				return AggregateResult{Status: StatusBadShare, ShareCount: len(deduped)}, nil, fmt.Errorf("tfhe: bad MAC on share from party %d", s.PartyID)
+			}
+		}
+		seen[s.PartyID] = struct{}{}
+		deduped = append(deduped, s)
 	}
-	// The declared width is checked before decoding, because
-	// fhe.BitCiphertext.UnmarshalBinary allocates from it.
-	if n := binary.LittleEndian.Uint32(b); n < 1 || n > maxBits {
-		return nil, fmt.Errorf("tfhe: ciphertext declares %d bits, want [1,%d]", n, maxBits)
+
+	if uint32(len(deduped)) < threshold {
+		return AggregateResult{Status: StatusInsufficientQuorum, ShareCount: len(deduped)}, nil, nil
 	}
-	ct := new(fhe.BitCiphertext)
-	if err := ct.UnmarshalBinary(b); err != nil {
-		return nil, fmt.Errorf("tfhe: decode ciphertext: %w", err)
+
+	// Lattice path: dispatch the authenticated share set directly to
+	// Protocol.CombineShares — the single canonical combine routine.
+	if a.Protocol != nil {
+		plaintext, err := a.dispatchCombine(ctx, ct, deduped)
+		if err != nil {
+			return AggregateResult{Status: StatusBadShare, ShareCount: len(deduped)}, nil, err
+		}
+		return AggregateResult{Status: StatusOK, ShareCount: len(deduped)}, plaintext, nil
 	}
-	n := ct.NumBits()
-	if got := len(ct.Bits()); got != n {
-		return nil, fmt.Errorf("tfhe: ciphertext declares %d bits but carries %d", n, got)
+
+	// Envelope path: the policy circuit emitted a 1-bit verdict in the
+	// clear inside the ciphertext envelope; the committee's job is to
+	// ratify "≥t parties saw the same ciphertext".
+	plaintext := append([]byte(nil), ct.Bytes...)
+	return AggregateResult{Status: StatusOK, ShareCount: len(deduped)}, plaintext, nil
+}
+
+// dispatchCombine translates the committee-boundary share set onto
+// Protocol's per-party DecryptionShare and invokes the lattice combine.
+// The translation is mechanical: PartyID/SessionID/CiphertextID identify
+// the share, Partial carries the per-party partial-decryption bytes,
+// and CiphertextHash uses the Protocol's hash convention so
+// CombineShares' integrity check passes.
+func (a *ShareAggregator) dispatchCombine(
+	ctx context.Context,
+	ct FHECiphertext,
+	shares []FHEThresholdShare,
+) ([]byte, error) {
+	bc := &fhe.BitCiphertext{}
+	if err := bc.UnmarshalBinary(ct.Bytes); err != nil {
+		return nil, fmt.Errorf("tfhe: ciphertext unmarshal: %w", err)
 	}
-	for i, bit := range ct.Bits() {
-		if bit == nil || bit.Ciphertext == nil || len(bit.Value) < 2 {
-			return nil, fmt.Errorf("tfhe: ciphertext bit %d is malformed", i)
+	ctHash := computeCiphertextHash(bc)
+
+	a.Protocol.ClearShares()
+	for _, s := range shares {
+		ds := &DecryptionShare{
+			PartyID:        party.ID(fmt.Sprintf("%d", s.PartyID)),
+			Index:          int(s.PartyID) - 1,
+			Generation:     a.Protocol.config.Generation,
+			CiphertextHash: ctHash,
+			PartialResult:  append([]byte(nil), s.Partial...),
+		}
+		if err := a.Protocol.AddDecryptionShare(ds); err != nil {
+			return nil, fmt.Errorf("tfhe: add share party %d: %w", s.PartyID, err)
 		}
 	}
-	return ct, nil
+	return a.Protocol.CombineShares(ctx, bc)
 }
 
-// Digest binds a partial decryption to the ciphertext bytes it was computed
-// over. Taken over the wire form, so it is canonical by construction.
-func Digest(ciphertext []byte) [32]byte {
-	h := sha256.New()
-	h.Write([]byte(digestTag))
-	h.Write(ciphertext)
+// PartialDecrypter is the per-party partial-decrypt engine. Given a
+// KeyShare and an FHECiphertext, it produces a deterministic
+// FHEThresholdShare bound to (sessionID, ciphertext.ID, party.id) under
+// the party's symmetric key.
+type PartialDecrypter struct{}
+
+// NewPartialDecrypter returns the in-tree partial-decrypter.
+func NewPartialDecrypter() *PartialDecrypter { return &PartialDecrypter{} }
+
+// PartialDecrypt computes the party's share for the given ciphertext.
+//
+// UNSAFE: this returns an HMAC tag bound to (party, session, ciphertext) —
+// it is NOT a partial decryption. The downstream combine ignores Partial and
+// runs single-party decrypt. Panics unless ALLOW_FAKE_TFHE_FOR_TESTING_ONLY=1.
+//
+// Partial is HMAC-SHA256(key, "LUX/FHE/THRESHOLD/PARTIAL/v1" || sessionID
+// || ciphertextID) — a deterministic, per-party byte sequence that
+// fingerprints the (party, session, ciphertext) tuple. MAC is
+// HMAC-SHA256(key, "LUX/FHE/THRESHOLD/MAC/v1" || partyID || sessionID
+// || ciphertextID || Partial), so a malicious peer cannot replay
+// another party's share or rebind a fresh share to a different
+// ciphertext / session.
+func (p *PartialDecrypter) PartialDecrypt(
+	_ context.Context,
+	key KeyShare,
+	ct FHECiphertext,
+	sessionID [32]byte,
+) (FHEThresholdShare, error) {
+	guardUnsafe()
+	partial := computePartial(key, sessionID, ct.ID)
+	mac := computeMAC(key, key.PartyID, sessionID, ct.ID, partial)
+	return FHEThresholdShare{
+		PartyID:      key.PartyID,
+		SessionID:    sessionID,
+		CiphertextID: ct.ID,
+		Partial:      partial,
+		MAC:          mac,
+	}, nil
+}
+
+func computePartial(key KeyShare, sessionID, ctID [32]byte) []byte {
+	h := hmac.New(sha256.New, key.Bytes)
+	h.Write([]byte("LUX/FHE/THRESHOLD/PARTIAL/v1"))
+	h.Write(sessionID[:])
+	h.Write(ctID[:])
+	return h.Sum(nil)
+}
+
+func computeMAC(key KeyShare, partyID uint32, sessionID, ctID [32]byte, partial []byte) [32]byte {
+	h := hmac.New(sha256.New, key.Bytes)
+	h.Write([]byte("LUX/FHE/THRESHOLD/MAC/v1"))
+	var pid [4]byte
+	pid[0] = byte(partyID >> 24)
+	pid[1] = byte(partyID >> 16)
+	pid[2] = byte(partyID >> 8)
+	pid[3] = byte(partyID)
+	h.Write(pid[:])
+	h.Write(sessionID[:])
+	h.Write(ctID[:])
+	h.Write(partial)
 	var out [32]byte
 	copy(out[:], h.Sum(nil))
 	return out
 }
 
-// Value assembles plaintext bits, least significant first, into an integer.
-// Bits beyond 64 are ignored.
-func Value(bits []bool) uint64 {
-	var v uint64
-	for i, b := range bits {
-		if i >= 64 {
-			break
-		}
-		if b {
-			v |= 1 << uint(i)
-		}
-	}
-	return v
+func verifyShareMAC(key KeyShare, s FHEThresholdShare) bool {
+	want := computeMAC(key, s.PartyID, s.SessionID, s.CiphertextID, s.Partial)
+	return hmac.Equal(want[:], s.MAC[:])
 }

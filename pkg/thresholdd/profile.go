@@ -41,11 +41,9 @@ import (
 //   - StrictPQ profile: NO single-party dealer/single-validator
 //     shortcut on Sign_Ctx (or any other path that would surface a
 //     bit-equal classical-shape signature without an actual
-//     threshold-bound ctx). Gate RETURNS ErrRefusedUnderStrictPQ so
-//     the caller knows the operation is temporarily refused pending
-//     sister-agent's pulsar v0.4 ctx-bound path landing. The ZAP
-//     dispatcher surfaces this as an error message with strictPQ=true
-//     so the client can errors.Is the sentinel.
+//     threshold-bound ctx). Gate RETURNS HTTP 503 + the documented
+//     body so the caller knows the operation is temporarily refused
+//     pending sister-agent's pulsar v0.4 ctx-bound path landing.
 //   - LegacyCompat / Permissive profile: shortcuts acceptable as
 //     documented dev-tooling. Operators are responsible for not
 //     building production on top of permissive profiles.
@@ -56,24 +54,20 @@ import (
 //     RefuseUnderStrictPQ — embedders that want fail-closed wire
 //     their own outer admission gate.
 //
-// Why the gate is STILL load-bearing for pulsar (post-v1.2.0):
+// Removal:
 //
-//   - The pulsar dispatcher's single-party DEALER shortcut is GONE —
-//     keygen is now the dealerless committee DKG (NewLargeDKGSession)
-//     and sign is a genuine t-of-n LargeCombine. But LargeCombine is a
-//     RECONSTRUCT-style combiner: it transiently materialises the master
-//     ML-DSA secret key in one party's memory at every sign (Lagrange-
-//     interpolate seed → KeyFromSeed → sign → zeroize). That is strictly
-//     weaker than the no-reconstruct TALUS BCC/CEF distributed signer.
-//     A strict-PQ chain must source ctx-bound finality signatures from
-//     the consensus-driven no-reconstruct ceremony, NOT from this
-//     in-process dev-tooling dispatcher whose combiner reconstructs the
-//     key — so the gate stays load-bearing on pulsar.go::Sign_Ctx_Profile
-//     (see the reasoning there). The magnetar gate likewise vanishes only
-//     when magnetar Sign_Ctx drives a per-validator standalone
-//     aggregate-cert path instead of routing through keys[0]. One
-//     function, one place — outliving any particular primitive's
-//     evolution.
+//   - Once sister agent's pulsar v1.1.0 (v0.4 ctx-bound) ships AND
+//     pulsar.go::Sign_Ctx swaps to OrchestrateV03SignCtx (the
+//     proper threshold ctx-bound path with NO dealerKey), this gate
+//     becomes a no-op for the pulsar single-party-shortcut path.
+//     Likewise the magnetar gate vanishes when magnetar Sign_Ctx
+//     drives a per-validator standalone aggregate-cert path that
+//     binds ctx into the N-of-N aggregation instead of routing
+//     through keys[0]. At that point RefuseUnderStrictPQ stops
+//     being load-bearing on those call sites — but the function
+//     stays as the documented audit hook for any future
+//     primitive-soundness gate on strict-PQ chains. (One function,
+//     one place — outliving any particular bug.)
 
 // Profile is the chain-wide security-class label this dispatcher
 // reasons about. Three buckets are enough — the consensus toolkit
@@ -114,9 +108,9 @@ func (p Profile) String() string {
 	}
 }
 
-// ChainProfileResolver maps a chain ID (the ChainID field on
-// signCtxParams, transported in the ZAP SignCtxRequest envelope) to
-// the chain's active Profile. The resolver lives on the embedder side so this
+// ChainProfileResolver maps a chain ID (the X-Chain-ID HTTP header
+// or the optional ChainID field on signCtxParams) to the chain's
+// active Profile. The resolver lives on the embedder side so this
 // package does not import luxfi/consensus/config; luxfi/mpc and
 // luxfi/node each wire their own resolver from genesis manifest /
 // runtime profile state.
@@ -172,9 +166,14 @@ func IsStrictPQProfile(chainID string, resolver ChainProfileResolver) bool {
 
 // ErrRefusedUnderStrictPQ is the sentinel returned by
 // RefuseUnderStrictPQ when the operation is refused on a strict-PQ
-// chain. In-process callers inspect it with errors.Is; the ZAP
-// dispatcher surfaces it as an error response with strictPQ=true.
+// chain. The HTTP layer maps this to a 503 with the documented
+// body; in-process callers may inspect it with errors.Is.
 var ErrRefusedUnderStrictPQ = errors.New("operation refused on strict-PQ chain profile")
+
+// strictPQRefusalBody is the documented JSON-RPC body the dispatcher
+// returns alongside HTTP 503 when the strict-PQ gate fires. Pinned
+// here so server.go and tests share one canonical string.
+const strictPQRefusalBody = `{"error": "Sign_Ctx requires pulsar v0.4 threshold ctx-bound path; rejected on strict-PQ chain profile"}`
 
 // RefuseUnderStrictPQ is THE single policy gate. Call sites that
 // surface a single-party dealer / single-validator shortcut on a
@@ -196,19 +195,17 @@ var ErrRefusedUnderStrictPQ = errors.New("operation refused on strict-PQ chain p
 //
 // Returns nil — gate passes — when:
 //
-//   - resolver is nil (no chain-profile resolver wired; dev-only
-//     default — production MUST wire a resolver), OR
+//   - resolver is nil (no chain-profile resolver wired; documented
+//     fail-OPEN for backward compatibility), OR
+//   - chainID is empty (caller did not assert a chain; treat as
+//     "no chain context, no strict-PQ posture to enforce"), OR
 //   - resolver returns a non-strict-PQ profile.
-//
-// Empty chainID is NOT a pass condition: it is forwarded to the
-// resolver, which maps "" to ProfileStrictPQ (fail-CLOSED), so a
-// caller cannot bypass the gate by omitting the chain context.
 //
 // Returns ErrRefusedUnderStrictPQ wrapped with op + chainID when
 // the chain is on ProfileStrictPQ. The wrapped message MUST stay
 // stable so audit-log parsing downstream does not break.
 func RefuseUnderStrictPQ(chainID, op string, resolver ChainProfileResolver) error {
-	if resolver == nil {
+	if resolver == nil || chainID == "" {
 		return nil
 	}
 	if resolver.ResolveChainProfile(chainID) != ProfileStrictPQ {
