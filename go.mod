@@ -3,6 +3,40 @@ module lux.network/threshold
 go 1.27.1
 
 require (
+	filippo.io/edwards25519 v1.2.0
+	github.com/ChainSafe/go-schnorrkel v1.1.0
+	// External dependencies
+	github.com/cloudflare/circl v1.6.3 // BLS12-381 curve operations
+	github.com/cronokirby/saferith v0.33.0
+	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1
+	github.com/fxamacker/cbor/v2 v2.9.1
+	github.com/gtank/merlin v0.1.1
+	github.com/gtank/ristretto255 v0.2.0
+	github.com/holiman/uint256 v1.3.2
+	github.com/mr-tron/base58 v1.3.0
+	github.com/onsi/ginkgo/v2 v2.28.1
+	github.com/onsi/gomega v1.39.1
+	github.com/spf13/cobra v1.10.2
+	github.com/stretchr/testify v1.11.1
+	github.com/zeebo/blake3 v0.2.4
+	golang.org/x/crypto v0.54.0
+	golang.org/x/sync v0.22.0
+	lux.network/corona v0.10.8
+	// Lux crypto stack - this is the HIGH-LEVEL orchestration layer
+	// that consumes primitives from these packages (LP-5703, LP-5704)
+	lux.network/crypto v1.20.18 // ECDSA, EdDSA, BLS curves
+	lux.network/fhe v1.11.5
+	lux.network/geth v1.20.7
+	lux.network/lattice/v7 v7.1.9 // Lattice ops for Corona (post-quantum) + GPU acceleration
+	lux.network/lens v0.2.4
+	lux.network/log v1.6.5
+	lux.network/magnetar v1.4.2
+	lux.network/metric v1.11.5
+	lux.network/pulsar v1.9.8
+	lux.network/zap v1.2.13
+)
+
+require (
 	github.com/ALTree/bigfloat v0.2.0 // indirect
 	github.com/Masterminds/semver/v3 v3.4.0 // indirect
 	github.com/Microsoft/go-winio v0.6.2 // indirect
@@ -48,6 +82,7 @@ require (
 	github.com/luxfi/database v1.21.5 // indirect
 	github.com/luxfi/geth v1.20.2 // indirect
 	github.com/luxfi/ids v1.3.2 // indirect
+	github.com/luxfi/lattice/v7 v7.1.4 // indirect
 	github.com/luxfi/log v1.4.3 // indirect
 	github.com/luxfi/math v1.5.1 // indirect
 	github.com/luxfi/math/big v0.1.0 // indirect
@@ -112,41 +147,6 @@ require (
 	lux.network/mlwe v0.3.1 // indirect
 	lux.network/mock v0.2.1 // indirect
 	lux.network/pq v1.1.3 // indirect
-)
-
-require (
-	filippo.io/edwards25519 v1.2.0
-	github.com/ChainSafe/go-schnorrkel v1.1.0
-	// External dependencies
-	github.com/cloudflare/circl v1.6.3 // BLS12-381 curve operations
-	github.com/cronokirby/saferith v0.33.0
-	github.com/decred/dcrd/dcrec/secp256k1/v4 v4.4.1
-	github.com/fxamacker/cbor/v2 v2.9.1
-	github.com/gtank/merlin v0.1.1
-	github.com/gtank/ristretto255 v0.2.0
-	github.com/holiman/uint256 v1.3.2
-	github.com/luxfi/fhe v1.11.2
-	github.com/luxfi/lattice/v7 v7.1.4
-	github.com/mr-tron/base58 v1.3.0
-	github.com/onsi/ginkgo/v2 v2.28.1
-	github.com/onsi/gomega v1.39.1
-	github.com/spf13/cobra v1.10.2
-	github.com/stretchr/testify v1.11.1
-	github.com/zeebo/blake3 v0.2.4
-	golang.org/x/crypto v0.54.0
-	golang.org/x/sync v0.22.0
-	lux.network/corona v0.10.8
-	// Lux crypto stack - this is the HIGH-LEVEL orchestration layer
-	// that consumes primitives from these packages (LP-5703, LP-5704)
-	lux.network/crypto v1.20.18 // ECDSA, EdDSA, BLS curves
-	lux.network/geth v1.20.7
-	lux.network/lattice/v7 v7.1.9 // Lattice ops for Corona (post-quantum) + GPU acceleration
-	lux.network/lens v0.2.4
-	lux.network/log v1.6.5
-	lux.network/magnetar v1.4.2
-	lux.network/metric v1.11.5
-	lux.network/pulsar v1.9.8
-	lux.network/zap v1.2.13
 )
 
 // e2e validation harness pin (2026-05-31): luxfi/node v1.27.8 is

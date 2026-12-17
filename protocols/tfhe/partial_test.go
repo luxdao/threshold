@@ -6,8 +6,8 @@ package tfhe
 import (
 	"testing"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // TestKernel verifies that the canonical 2-of-3

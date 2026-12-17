@@ -15,10 +15,10 @@ import (
 	"fmt"
 	"math/big"
 
-	"github.com/luxfi/fhe"
-	"github.com/luxfi/lattice/v7/core/rlwe"
-	"github.com/luxfi/lattice/v7/ring"
-	"github.com/luxfi/lattice/v7/utils/sampling"
+	"lux.network/fhe"
+	"lux.network/lattice/v7/core/rlwe"
+	"lux.network/lattice/v7/ring"
+	"lux.network/lattice/v7/utils/sampling"
 )
 
 // delta returns Δ = total! as a big.Int.
