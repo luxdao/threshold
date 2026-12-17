@@ -1,5 +1,5 @@
 // Copyright (C) 2024-2026 Lux Industries Inc.
-// SPDX-License-Identifier: BSD-3-Clause-Eco
+// SPDX-License-Identifier: Apache-2.0
 //
 // corona_oracle — pure-Go re-implementation of the C++ Corona body in
 // luxcpp/crypto/corona/cpp/corona.{hpp,cpp}, used as a cross-language KAT

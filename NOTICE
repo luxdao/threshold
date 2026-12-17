@@ -1,0 +1,16 @@
+threshold
+Copyright (c) 2019-2026 Lux Industries Inc.
+
+This repository is a fork of multi-party-sig
+(https://github.com/taurusgroup/multi-party-sig):
+
+    Copyright (c) Adrian Hamelink and Taurus SA, 2021
+    Licensed under the Apache License, Version 2.0
+
+The upstream-derived code, including internal/, pkg/, protocols/cmp and
+protocols/frost, keeps that copyright and license. Upstream contributors
+include Adrian Hamelink, Lucas Meier and Jean-Philippe Aumasson.
+
+Modifications and additions by Lux Industries Inc are licensed under the same
+Apache License, Version 2.0 (see LICENSE). A few Lux-authored source files
+carry their own SPDX-License-Identifier line; that line applies to the file.
