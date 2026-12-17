@@ -50,13 +50,13 @@ import (
 	"io"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
 
-	"github.com/luxfi/corona/hash"
-	"github.com/luxfi/corona/keyera"
-	"github.com/luxfi/corona/reshare"
-	pulsarThreshold "github.com/luxfi/corona/threshold"
+	"lux.network/corona/hash"
+	"lux.network/corona/keyera"
+	"lux.network/corona/reshare"
+	pulsarThreshold "lux.network/corona/threshold"
 )
 
 // PulsarConfig is the LSS-Pulsar adapter's per-party configuration.

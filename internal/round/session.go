@@ -1,9 +1,9 @@
 package round
 
 import (
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 type Info struct {

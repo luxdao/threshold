@@ -13,9 +13,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/crypto/signer"
-	"github.com/luxfi/crypto/threshold"
-	bls "github.com/luxfi/threshold/scheme/bls" // BLS Scheme (init registers it) + RunDKG
+	"lux.network/crypto/signer"
+	"lux.network/crypto/threshold"
+	bls "lux.network/threshold/scheme/bls" // BLS Scheme (init registers it) + RunDKG
 )
 
 func TestSignerWithThresholdBLS(t *testing.T) {

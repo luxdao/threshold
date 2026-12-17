@@ -4,12 +4,12 @@ package adapters
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
-	cmpconfig "github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
+	cmpconfig "lux.network/threshold/protocols/cmp/config"
 )
 
 // CMPConfigAdapter wraps a CMP config to implement ThresholdConfig

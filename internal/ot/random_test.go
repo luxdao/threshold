@@ -6,8 +6,8 @@ import (
 	"testing/quick"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 var testGroup = curve.Secp256k1{}

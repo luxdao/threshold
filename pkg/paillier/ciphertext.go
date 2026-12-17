@@ -5,8 +5,8 @@ import (
 	"io"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 // Ciphertext represents an integer of the for (1+N)ᵐρᴺ (mod N²), representing the encryption of m ∈ ℤₙˣ.

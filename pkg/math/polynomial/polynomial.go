@@ -3,8 +3,8 @@ package polynomial
 import (
 	"crypto/rand"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 // Polynomial represents f(X) = a₀ + a₁⋅X + … + aₜ⋅Xᵗ.

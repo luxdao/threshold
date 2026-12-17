@@ -8,9 +8,9 @@ import (
 
 	"github.com/gtank/merlin"
 	r255 "github.com/gtank/ristretto255"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 // messageHash is a wrapper around bytes to provide some domain separation.

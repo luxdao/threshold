@@ -10,8 +10,8 @@ package primitives
 import (
 	"math/big"
 
-	"github.com/luxfi/corona/primitives"
-	"github.com/luxfi/lattice/v7/ring"
+	"lux.network/corona/primitives"
+	"lux.network/lattice/v7/ring"
 )
 
 // ComputeLagrangeCoefficients returns the Lagrange coefficients for

@@ -1,8 +1,8 @@
 package keygen
 
 import (
-	"github.com/luxfi/threshold/internal/ot"
-	"github.com/luxfi/threshold/internal/round"
+	"lux.network/threshold/internal/ot"
+	"lux.network/threshold/internal/round"
 )
 
 // round3S is the third round from the Sender's perspective.

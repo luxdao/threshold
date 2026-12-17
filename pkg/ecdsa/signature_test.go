@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	decredecdsa "github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
 )
 
 func NewSignature(x curve.Scalar, hash []byte, k curve.Scalar) *Signature {

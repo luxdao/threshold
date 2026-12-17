@@ -7,10 +7,10 @@ import (
 	"io"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 
-	"github.com/luxfi/corona/keyera"
-	pulsarThreshold "github.com/luxfi/corona/threshold"
+	"lux.network/corona/keyera"
+	pulsarThreshold "lux.network/corona/threshold"
 
 	"github.com/zeebo/blake3"
 )

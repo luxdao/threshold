@@ -8,8 +8,8 @@ import (
 	"crypto/rand"
 	"testing"
 
-	cryptobls "github.com/luxfi/crypto/bls"
-	"github.com/luxfi/crypto/threshold"
+	cryptobls "lux.network/crypto/bls"
+	"lux.network/crypto/threshold"
 )
 
 // TestPedersenDKG_ShareEqualsCommitment proves the DKG shares are

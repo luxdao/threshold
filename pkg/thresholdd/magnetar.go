@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"sync"
 
-	magnetar "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
+	magnetar "lux.network/magnetar/ref/go/pkg/magnetar"
 )
 
 // magnetarScheme wires luxfi/magnetar (FIPS 205 SLH-DSA, hash-based

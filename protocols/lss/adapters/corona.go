@@ -54,7 +54,7 @@ import (
 	"math"
 	"math/big"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // CoronaAdapter implements post-quantum threshold signatures using lattice-based cryptography

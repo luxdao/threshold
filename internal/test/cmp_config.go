@@ -3,15 +3,15 @@ package test
 import (
 	"io"
 
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pedersen"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pedersen"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/protocols/cmp/config"
 )
 
 // GenerateConfig creates some random configuration for N parties with set threshold T over the group.

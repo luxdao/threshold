@@ -30,7 +30,7 @@ import (
 	"sync"
 	"time"
 
-	zap "github.com/luxfi/zap"
+	zap "lux.network/zap"
 )
 
 // ZapClient is a process-local ZAP transport client for thresholdd.

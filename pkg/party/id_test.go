@@ -5,7 +5,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

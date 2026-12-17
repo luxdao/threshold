@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 )
 
 // HandlerLoopWithTimeout runs a handler with proper timeout and cleanup

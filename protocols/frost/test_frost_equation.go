@@ -3,9 +3,9 @@ package frost
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/party"
 )
 
 // TestFROSTEquation tests the fundamental FROST signature equation

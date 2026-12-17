@@ -6,14 +6,14 @@ import (
 	"io"
 	"math"
 
-	"github.com/luxfi/threshold/internal/bip32"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pedersen"
+	"lux.network/threshold/internal/bip32"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pedersen"
 )
 
 // Config contains all necessary cryptographic keys necessary to generate a signature.

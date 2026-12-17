@@ -3,11 +3,11 @@ package keygen
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/ot"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	zksch "github.com/luxfi/threshold/pkg/zk/sch"
+	"lux.network/threshold/internal/ot"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	zksch "lux.network/threshold/pkg/zk/sch"
 )
 
 // message2S is the message sent by the Sender at the end of the second round.

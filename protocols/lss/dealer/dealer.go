@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss"
 )
 
 // BootstrapDealer implements the dealer role for LSS dynamic re-sharing

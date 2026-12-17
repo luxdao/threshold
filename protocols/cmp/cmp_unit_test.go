@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 	"github.com/stretchr/testify/assert"
 )
 

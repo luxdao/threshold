@@ -33,10 +33,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/corona/keyera"
-	"github.com/luxfi/corona/threshold"
+	"lux.network/corona/keyera"
+	"lux.network/corona/threshold"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // Aliases for kernel types so callers do not have to import corona

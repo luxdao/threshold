@@ -9,8 +9,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/corona/keyera"
-	coronaThreshold "github.com/luxfi/corona/threshold"
+	"lux.network/corona/keyera"
+	coronaThreshold "lux.network/corona/threshold"
 )
 
 // coronaScheme wires luxfi/corona/threshold (Ring-LWE post-quantum

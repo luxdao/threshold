@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // The corona package is a thin alias surface over luxfi/corona/{keyera,threshold}.

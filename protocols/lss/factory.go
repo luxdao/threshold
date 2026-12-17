@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/protocols/lss/adapters"
 )
 
 // Chain represents a supported blockchain

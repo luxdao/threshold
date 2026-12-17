@@ -5,12 +5,12 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
 	"github.com/stretchr/testify/require"
 )
 

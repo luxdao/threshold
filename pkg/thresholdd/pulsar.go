@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"sync"
 
-	pulsar "github.com/luxfi/pulsar/pkg/pulsar"
+	pulsar "lux.network/pulsar/pkg/pulsar"
 )
 
 // pulsarScheme wires luxfi/pulsar (Module-LWE FIPS 204 ML-DSA-65

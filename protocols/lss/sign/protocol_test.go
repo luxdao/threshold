@@ -5,11 +5,11 @@ import (
 	"crypto/sha256"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/lss/sign"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/lss/sign"
 )
 
 // THE PROTOCOL, RUN. Every round in this package was at zero coverage: the

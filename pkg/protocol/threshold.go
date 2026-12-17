@@ -2,8 +2,8 @@
 package protocol
 
 import (
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // ThresholdConfig is a unified interface for all threshold protocol configurations.

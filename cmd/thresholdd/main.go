@@ -36,7 +36,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/luxfi/threshold/pkg/thresholdd"
+	"lux.network/threshold/pkg/thresholdd"
 )
 
 func main() {

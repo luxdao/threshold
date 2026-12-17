@@ -6,7 +6,7 @@ import (
 	"encoding/binary"
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // DeriveScalar uses a public point, chaining value, and index, to derive a scalar and chaining value.

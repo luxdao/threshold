@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/protocols/cmp/config"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/protocols/cmp/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

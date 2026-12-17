@@ -19,7 +19,7 @@ import (
 	circlmldsa65 "github.com/cloudflare/circl/sign/mldsa/mldsa65"
 	circlslhdsa "github.com/cloudflare/circl/sign/slhdsa"
 
-	coronaKernel "github.com/luxfi/corona/threshold"
+	coronaKernel "lux.network/corona/threshold"
 )
 
 // ---------------------------------------------------------------------

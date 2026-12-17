@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"github.com/cronokirby/saferith"
-	luxcrypto "github.com/luxfi/crypto"
-	gethcommon "github.com/luxfi/geth/common"
-	gethtypes "github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/ethclient"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	luxcrypto "lux.network/geth/crypto"
+	gethcommon "lux.network/geth/common"
+	gethtypes "lux.network/geth/core/types"
+	"lux.network/geth/ethclient"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 // TestSigEthereum_LandsEVMTxOnDevnet is the live end-to-end proof that a

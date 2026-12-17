@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	luxmldsa "github.com/luxfi/crypto/mldsa"
-	luxslhdsa "github.com/luxfi/crypto/slhdsa"
-	magnetar "github.com/luxfi/magnetar/ref/go/pkg/magnetar"
-	pulsar "github.com/luxfi/pulsar/pkg/pulsar"
+	luxmldsa "lux.network/crypto/mldsa"
+	luxslhdsa "lux.network/crypto/slhdsa"
+	magnetar "lux.network/magnetar/ref/go/pkg/magnetar"
+	pulsar "lux.network/pulsar/pkg/pulsar"
 )
 
 // sign_ctx_test.go — ZAP-driven Sign_Ctx tests. The prior HTTP+JSON

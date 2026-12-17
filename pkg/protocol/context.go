@@ -4,8 +4,8 @@ package protocol
 import (
 	"context"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // Context is just an alias for standard context.Context for cleaner call sites

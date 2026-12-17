@@ -36,7 +36,7 @@ package pulsar
 import (
 	"io"
 
-	"github.com/luxfi/pulsar/pkg/pulsar"
+	"lux.network/pulsar/pkg/pulsar"
 )
 
 // ---------------------------------------------------------------------

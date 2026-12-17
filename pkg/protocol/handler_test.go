@@ -12,12 +12,12 @@ import (
 	"time"
 
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

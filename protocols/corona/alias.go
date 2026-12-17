@@ -18,7 +18,7 @@ package corona
 import (
 	"io"
 
-	"github.com/luxfi/corona/threshold"
+	"lux.network/corona/threshold"
 )
 
 // Params holds the ring parameters for the Corona kernel. Aliased to

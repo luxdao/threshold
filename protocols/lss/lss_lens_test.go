@@ -7,12 +7,12 @@ import (
 	"io"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 
-	"github.com/luxfi/lens/keyera"
-	"github.com/luxfi/lens/primitives"
-	"github.com/luxfi/lens/sign"
-	lensThreshold "github.com/luxfi/lens/threshold"
+	"lux.network/lens/keyera"
+	"lux.network/lens/primitives"
+	"lux.network/lens/sign"
+	lensThreshold "lux.network/lens/threshold"
 
 	"github.com/zeebo/blake3"
 )

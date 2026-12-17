@@ -3,17 +3,17 @@ package presign
 import (
 	"crypto/rand"
 
-	"github.com/luxfi/threshold/internal/elgamal"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pedersen"
-	"github.com/luxfi/threshold/pkg/pool"
-	zkencelg "github.com/luxfi/threshold/pkg/zk/encelg"
+	"lux.network/threshold/internal/elgamal"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pedersen"
+	"lux.network/threshold/pkg/pool"
+	zkencelg "lux.network/threshold/pkg/zk/encelg"
 )
 
 var _ round.Round = (*presign1)(nil)

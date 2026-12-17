@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
+	log "lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
 	"github.com/stretchr/testify/require"
 )
 

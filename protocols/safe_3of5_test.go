@@ -12,18 +12,18 @@ import (
 	"github.com/holiman/uint256"
 	"github.com/stretchr/testify/require"
 
-	gethabi "github.com/luxfi/geth/accounts/abi"
-	gethcommon "github.com/luxfi/geth/common"
-	"github.com/luxfi/geth/core/state"
-	"github.com/luxfi/geth/core/tracing"
-	gethtypes "github.com/luxfi/geth/core/types"
-	"github.com/luxfi/geth/core/vm/runtime"
+	gethabi "lux.network/geth/accounts/abi"
+	gethcommon "lux.network/geth/common"
+	"lux.network/geth/core/state"
+	"lux.network/geth/core/tracing"
+	gethtypes "lux.network/geth/core/types"
+	"lux.network/geth/core/vm/runtime"
 
-	"github.com/luxfi/threshold/internal/test"
-	tecdsa "github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/cmp"
+	"lux.network/threshold/internal/test"
+	tecdsa "lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/cmp"
 )
 
 // safeABI is the slice of the Safe / SafeProxyFactory surface this proof

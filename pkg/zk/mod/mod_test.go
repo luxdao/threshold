@@ -7,12 +7,12 @@ import (
 
 	"github.com/cronokirby/saferith"
 	"github.com/fxamacker/cbor/v2"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/arith"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/paillier"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/zk"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/arith"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/paillier"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/zk"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

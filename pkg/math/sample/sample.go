@@ -6,8 +6,8 @@ import (
 	"math/big"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 const maxIterations = 255

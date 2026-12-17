@@ -4,8 +4,8 @@ import (
 	"io"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 func sampleNeg(rand io.Reader, bits int) *saferith.Int {

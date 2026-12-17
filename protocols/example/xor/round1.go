@@ -3,9 +3,9 @@ package xor
 import (
 	"crypto/rand"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/party"
 )
 
 // Round1 can embed round.Base which provides useful methods handling messages.

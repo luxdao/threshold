@@ -1,12 +1,12 @@
 package doerner
 
 import (
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/doerner/keygen"
-	"github.com/luxfi/threshold/protocols/doerner/sign"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/doerner/keygen"
+	"lux.network/threshold/protocols/doerner/sign"
 )
 
 type (

@@ -12,8 +12,8 @@
 package reshare
 
 import (
-	"github.com/luxfi/corona/hash"
-	"github.com/luxfi/corona/reshare"
+	"lux.network/corona/hash"
+	"lux.network/corona/reshare"
 )
 
 // HashSuite is the hash-family identifier the activation transcript

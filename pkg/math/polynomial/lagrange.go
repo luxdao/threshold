@@ -2,8 +2,8 @@ package polynomial
 
 import (
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
 )
 
 // Lagrange returns the Lagrange coefficients at 0 for all parties in the interpolation domain.

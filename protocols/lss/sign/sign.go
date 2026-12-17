@@ -4,12 +4,12 @@ package sign
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/ecdsa"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/ecdsa"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/lss/config"
 )
 
 // Start initiates the LSS signing protocol.

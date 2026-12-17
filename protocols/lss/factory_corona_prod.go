@@ -7,7 +7,7 @@ package lss
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/protocols/lss/adapters"
+	"lux.network/threshold/protocols/lss/adapters"
 )
 
 // createCoronaAdapter is the production tag-split helper. It refuses to

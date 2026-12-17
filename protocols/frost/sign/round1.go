@@ -4,10 +4,10 @@ import (
 	"crypto/rand"
 	"sync"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
 	"github.com/zeebo/blake3"
 )
 

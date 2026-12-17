@@ -13,7 +13,7 @@
 package gpu
 
 import (
-	"github.com/luxfi/corona/gpu"
+	"lux.network/corona/gpu"
 )
 
 // UseAccelerator opts every subsequent corona threshold signer into

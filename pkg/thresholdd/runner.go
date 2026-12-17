@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	log "github.com/luxfi/log"
-	"github.com/luxfi/metric"
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/protocol"
+	log "lux.network/log"
+	"lux.network/metric"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/protocol"
 )
 
 // runMultiparty drives a synchronous in-process MPC round trip for every

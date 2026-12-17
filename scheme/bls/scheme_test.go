@@ -7,7 +7,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/luxfi/crypto/threshold"
+	"lux.network/crypto/threshold"
 )
 
 func TestSchemeRegistration(t *testing.T) {

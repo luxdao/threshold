@@ -3,9 +3,9 @@ package xor
 import (
 	"errors"
 
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/internal/types"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/internal/types"
+	"lux.network/threshold/pkg/party"
 )
 
 // Round2 embeds Round1 so that it has access to previous information.

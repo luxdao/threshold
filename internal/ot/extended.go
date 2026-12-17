@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/internal/params"
-	"github.com/luxfi/threshold/pkg/hash"
+	"lux.network/threshold/internal/params"
+	"lux.network/threshold/pkg/hash"
 	"github.com/zeebo/blake3"
 )
 

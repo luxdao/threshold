@@ -4,10 +4,10 @@ import (
 	"errors"
 
 	"github.com/cronokirby/saferith"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	zkelog "github.com/luxfi/threshold/pkg/zk/elog"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	zkelog "lux.network/threshold/pkg/zk/elog"
 )
 
 var _ round.Round = (*presign6)(nil)

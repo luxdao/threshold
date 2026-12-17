@@ -12,7 +12,7 @@
 package sign
 
 import (
-	"github.com/luxfi/corona/sign"
+	"lux.network/corona/sign"
 )
 
 // Q is the 48-bit NTT-friendly prime that defines the Corona signing

@@ -3,9 +3,9 @@ package jvss_test
 import (
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss/jvss"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss/jvss"
 	"github.com/stretchr/testify/assert"
 )
 

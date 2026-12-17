@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/params"
+	"lux.network/threshold/internal/params"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

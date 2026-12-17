@@ -4,11 +4,11 @@ import (
 	"crypto/sha256"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/protocols/lss"
-	"github.com/luxfi/threshold/protocols/lss/config"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/protocols/lss"
+	"lux.network/threshold/protocols/lss/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

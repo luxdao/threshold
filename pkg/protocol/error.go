@@ -3,7 +3,7 @@ package protocol
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/party"
 )
 
 // Error is a custom error for protocols which contains information about the responsible round in which it occurred,

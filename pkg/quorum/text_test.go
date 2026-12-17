@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/luxfi/threshold/pkg/quorum"
+	"lux.network/threshold/pkg/quorum"
 )
 
 // A Policy in a config file must round-trip through the operator form. This is

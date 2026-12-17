@@ -3,7 +3,7 @@ package ecdsa
 import (
 	"fmt"
 
-	"github.com/luxfi/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/curve"
 )
 
 type Signature struct {

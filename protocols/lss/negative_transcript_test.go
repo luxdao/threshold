@@ -24,7 +24,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/luxfi/corona/reshare"
+	"lux.network/corona/reshare"
 )
 
 // lssBaselineTranscript builds the baseline TranscriptInputs an

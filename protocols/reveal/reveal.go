@@ -34,11 +34,11 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
 )
 
 // Errors a caller can act on. A refusal to combine is never a partial answer:

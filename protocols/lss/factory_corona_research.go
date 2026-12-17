@@ -4,7 +4,7 @@
 
 package lss
 
-import "github.com/luxfi/threshold/protocols/lss/adapters"
+import "lux.network/threshold/protocols/lss/adapters"
 
 // createCoronaAdapter is the research-preview tag-split helper. Under
 // `-tags=researchpreview` it returns the LSS-side toy Corona adapter

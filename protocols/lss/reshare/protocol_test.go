@@ -5,13 +5,13 @@ import (
 	"crypto/sha256"
 	"testing"
 
-	"github.com/luxfi/threshold/internal/test"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/pool"
-	"github.com/luxfi/threshold/pkg/protocol"
-	"github.com/luxfi/threshold/protocols/lss/config"
-	"github.com/luxfi/threshold/protocols/lss/reshare"
-	"github.com/luxfi/threshold/protocols/lss/sign"
+	"lux.network/threshold/internal/test"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/pool"
+	"lux.network/threshold/pkg/protocol"
+	"lux.network/threshold/protocols/lss/config"
+	"lux.network/threshold/protocols/lss/reshare"
+	"lux.network/threshold/protocols/lss/sign"
 )
 
 // RESHARING MEANS THE KEY SURVIVES A CHANGE OF SHARES. Every round here was at

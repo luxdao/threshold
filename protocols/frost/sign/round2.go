@@ -7,13 +7,13 @@ import (
 
 	"github.com/cronokirby/saferith"
 	"github.com/gtank/merlin"
-	"github.com/luxfi/threshold/internal/round"
-	"github.com/luxfi/threshold/pkg/hash"
-	"github.com/luxfi/threshold/pkg/math/curve"
-	"github.com/luxfi/threshold/pkg/math/polynomial"
-	"github.com/luxfi/threshold/pkg/math/sample"
-	"github.com/luxfi/threshold/pkg/party"
-	"github.com/luxfi/threshold/pkg/taproot"
+	"lux.network/threshold/internal/round"
+	"lux.network/threshold/pkg/hash"
+	"lux.network/threshold/pkg/math/curve"
+	"lux.network/threshold/pkg/math/polynomial"
+	"lux.network/threshold/pkg/math/sample"
+	"lux.network/threshold/pkg/party"
+	"lux.network/threshold/pkg/taproot"
 )
 
 // This round roughly corresponds with steps 3-6 of Figure 3 in the Frost paper:

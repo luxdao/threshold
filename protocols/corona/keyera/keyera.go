@@ -14,7 +14,7 @@ package keyera
 import (
 	"io"
 
-	"github.com/luxfi/corona/keyera"
+	"lux.network/corona/keyera"
 )
 
 // Identifier types for the Corona key-era lifecycle. CoronaKeyEraID

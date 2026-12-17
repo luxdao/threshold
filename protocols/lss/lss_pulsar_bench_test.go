@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/luxfi/corona/keyera"
-	"github.com/luxfi/threshold/pkg/party"
+	"lux.network/corona/keyera"
+	"lux.network/threshold/pkg/party"
 )
 
 // BenchmarkPulsarReshare drives DynamicResharePulsar end-to-end at
